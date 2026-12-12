@@ -1,0 +1,3 @@
+isolate	baseline	cleaned	v1_N50_ge500_bp	cleaned_N50_ge500_bp	N50_ratio	change_bp_all	v1_complete	cleaned_complete	markers
+Cala2	GCA_001414265.1_Cala2_v1_genomic	Cala2.assembly.cleaned	23816	646952	27.16	2030579	99	99	100
+Noks1	GCA_001414525.1_Noks1_v1_genomic	Noks1.assembly.cleaned	19328	746920	38.64	-2380476	99	99	100

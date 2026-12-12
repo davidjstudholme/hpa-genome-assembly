@@ -1,0 +1,45 @@
+# Cala2 and Noks1 manuscript handover
+
+Prepared 12 December 2026. [Evidence snapshot](https://github.com/davidjstudholme/hpa-genome-assembly/tree/9149530071ede03ee153674596a324e6534558a9) · [Assembly records](docs/assembly_records.md) · [Bacterial evidence](docs/associated_bacteria.md)
+
+## Resume here
+
+The working format is an *Access Microbiology* Technical Resource. The working title is **Improved genome assemblies of *Hyaloperonospora arabidopsidis* isolates Cala2 and Noks1**. Confirm the target and current author guidance before submission. Start from the latest author-held Word draft. It includes template instructions, a provisional data statement, a software list and several outline headings. Keep private drafts and the student report outside this repository.
+
+**First task:** check the two version 2 GenBank records against the cleaned files named in the archived reports. Until confirmed, attribute table values to the cleaned assemblies. If the deposited sequences differ, retain both versions and state which version each result describes. The assembly comparison can be drafted while that check is pending.
+
+## Evidence for the paper
+
+| Section | Source and defensible claim | Remaining work |
+| --- | --- | --- |
+| Introduction | The two earlier drafts provide isolate-matched baselines. Emoy2 supplies wider context. | Cite the original assemblies and explain why these two isolates matter. |
+| Data availability | [Seven runs](docs/runs.tsv) across two BioProjects. Four Illumina libraries appear in the bacterial comparison. | Confirm public release, BioSample links and actual use of each run. SRR33638550 occurs in retrieval and renaming records. Its downstream role needs confirmation. |
+| Methods | [Historical commands](commands.sh), [assessment records](final_assemblies/) and [environments](README.md#start-here). | Recover sample provenance, sequencing details and the recorded reasons for final assembly selection. Match tool versions to run logs. An installed package alone does not prove use. |
+| Assembly results | [Paired comparisons](docs/paired_comparisons.tsv) show increased N50 with 99/100 complete markers in each version. | Report the 500 bp cutoff. Cala2 changes from 99 single-copy markers to 98 single-copy and one duplicated. Avoid claiming improved completeness or accuracy from N50. |
+| Bacterial observations | Five reported MAGs represent four genera also present in Goossens et al. (2023), Fig. 1f. | Resolve the reporting issues below and agree attribution before including student-derived results. |
+| Author statements | The draft declarations are incomplete. | Confirm contributions, acknowledgements, funding, conflicts, data availability and figure permissions with contributors. |
+
+## Proposed tables and figure
+
+1. **Table 1.** Isolate, BioProject, BioSample, run, technology and role. Distinguish the historical read sets from the later sequencing. Do not assume every downloaded run contributed to the final assemblies.
+2. **Table 2.** Present each v1 beside its cleaned counterpart. Include total length, record counts, N50 and BUSCO categories with denominators. Keep the [nine-assembly table](docs/assembly_metrics.tsv) as supplementary material.
+3. **Optional figure.** A paired plot of N50 with one pair per isolate would illustrate the main result. Omit it if Table 2 communicates the comparison clearly. The Mash plots concern alternative assemblies and answer a different question.
+
+## Bacterial evidence and limits
+
+The report's Table 2 and conclusion support a stronger Noks1_721 mapping signal in Noks1. A discussion sentence instead names Cala2. Preserve the [four reported values](docs/associated_bacteria.md) and check the primary summaries before quoting them. The older Cala2 result is printed as 0.01% but classified as negative. Do not translate that classification into absolute absence.
+
+The report's totals equal sums of five per-MAG percentages. Unique read assignment has not been established, particularly for the two *Methylophilus* entries. Do not describe those sums as the fraction of bacterial DNA. Library age and sequencing platform vary together. Neither a temporal trend nor persistent colonisation follows from the comparison.
+
+The published study concerns Cala2 and **Noco2** in its main experiment. This project concerns Cala2 and **Noks1**. A genus in common does not establish matching ASVs, strain identity or protection. If primary evidence remains unavailable, restrict the discussion to qualitative context and omit quantitative microbiome claims. The assembly comparison stands independently.
+
+## Recheck the evidence
+
+From the repository root, the following read-only checks compare the summaries against their recorded inputs. Run each separately. Expect no differences.
+
+```bash
+python3 scripts/summarise_archive.py | diff -u docs/assembly_metrics.tsv -
+python3 scripts/paired_comparisons.py | diff -u docs/paired_comparisons.tsv -
+```
+
+The first check uses archived reports. The second calculates ratios from the summary table. Neither verifies a remote deposit. Preserve the commit identifier, retrieval dates and source versions when updating the manuscript tables. Do not execute the historical command archive as a batch.

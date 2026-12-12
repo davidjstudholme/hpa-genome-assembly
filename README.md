@@ -16,6 +16,8 @@ The main change relative to the earlier drafts is contiguity. With a consistent 
 
 [All nine assemblies (TSV)](docs/assembly_metrics.tsv) · [Accessions and measurement notes](docs/assembly_records.md) · [Bacterial comparison](docs/associated_bacteria.md)
 
+[Manuscript handover](RESEARCH_HANDOVER.md) · [Paired assembly comparisons](docs/paired_comparisons.tsv)
+
 ## Start here
 
 | Resource | Contents |
