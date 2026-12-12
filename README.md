@@ -22,6 +22,8 @@ The main change relative to the earlier drafts is contiguity. With a consistent 
 
 The [illustrated archive and new sensitivity analysis](heterozygosity/) compare Cala2, Noks and Emoy2 on a historical reference. The [research plan](RESEARCH_HANDOVER.md#heterozygosity) separates this evidence from the current assemblies.
 
+The [related oomycete scripts](https://github.com/davidjstudholme/heterozygosity) include an Emoy2 histogram and document differences between the original methods account and the archived Perl code.
+
 ## Start here
 
 | Resource | Contents |
