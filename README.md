@@ -1,6 +1,20 @@
-# Genome assembly of *Hyaloperonospora arabidopsidis* isolates Cala2 and Noks1
+# *Hyaloperonospora arabidopsidis* genomes of Cala2 and Noks1
 
-This repository records assembly, polishing, cleaning and quality assessment of two oomycete genome assemblies.
+This repository documents two assemblies of the Arabidopsis downy mildew oomycete (Hpa). It also preserves evidence of [bacteria recovered alongside Hpa](docs/associated_bacteria.md). All four bacterial genera reported in a companion project appear in a published survey of Hpa-associated microbiota.
+
+## Assembly comparison
+
+The main change relative to the earlier drafts is contiguity. With a consistent 500 bp minimum, N50 increased **27.2-fold for Cala2** and **38.6-fold for Noks1**. Both earlier drafts and both cleaned assemblies had 99 complete BUSCO markers out of 100.
+
+| Assembly | Total bp, all records | Records ≥500 bp | N50 (bp) ≥500 bp | Complete BUSCOs |
+| --- | ---: | ---: | ---: | ---: |
+| [Cala2 v1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_001414265.1/) | 70,257,463 | 9,278 | 23,816 | 99/100 |
+| [Cala2 cleaned FASTA](final_assemblies/Cala2.assembly.cleaned.fasta.gz) | 72,288,042 | 346 | 646,952 | 99/100 |
+| [Noks1 v1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_001414525.1/) | 74,456,230 | 12,086 | 19,328 | 99/100 |
+| [Noks1 cleaned FASTA](final_assemblies/Noks1.assembly.cleaned.fasta.gz) | 72,075,754 | 338 | 746,920 | 99/100 |
+| [Emoy2 reference](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_000173235.2/) | 78,380,535 | 2,496 | 339,722 | 98/100 |
+
+[All nine assemblies (TSV)](docs/assembly_metrics.tsv) · [Accessions and measurement notes](docs/assembly_records.md) · [Bacterial comparison](docs/associated_bacteria.md)
 
 ## Start here
 
