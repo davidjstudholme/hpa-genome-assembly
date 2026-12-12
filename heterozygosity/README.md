@@ -6,6 +6,10 @@ The archived tables compare **Cala2, Noks and Emoy2** against a shared reference
 
 The three window workbooks carry creation dates of 1 July 2014. The PDF metadata give 21 July 2016. The archive lists the R source and 100 scaffold PNGs under 7 June 2019. These are file dates, not sequencing dates. The original ZIP also contains a Cala2 assembly workbook and separate depth files. This directory preserves the three binned text inputs compressed losslessly, the R source, the PDF and two representative PNGs.
 
+## Related scripts and provenance
+
+The [cross-species heterozygosity repository](https://github.com/davidjstudholme/heterozygosity) includes an Emoy2 histogram input labelled `GCA_000173235.2`. Its original *Peronospora belbahrii* methods account describes non-overlapping windows and a 48–52% interval. The archived Perl script uses overlapping windows and a wider interval. Neither account establishes how the Hpa tables here were generated. The shared column name `bin50` alone cannot resolve that uncertainty.
+
 ## Original figures
 
 ![Four density plots for Noks1, Cala2, Emoy2 and Waco9](density.png)
