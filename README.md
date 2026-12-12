@@ -18,6 +18,10 @@ The main change relative to the earlier drafts is contiguity. With a consistent 
 
 [Manuscript handover](RESEARCH_HANDOVER.md) · [Paired assembly comparisons](docs/paired_comparisons.tsv)
 
+## Historical heterozygosity study
+
+The [illustrated archive and new sensitivity analysis](heterozygosity/) compare Cala2, Noks and Emoy2 on a historical reference. The [research plan](RESEARCH_HANDOVER.md#heterozygosity) separates this evidence from the current assemblies.
+
 ## Start here
 
 | Resource | Contents |

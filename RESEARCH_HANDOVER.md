@@ -33,6 +33,17 @@ The report's totals equal sums of five per-MAG percentages. Unique read assignme
 
 The published study concerns Cala2 and **Noco2** in its main experiment. This project concerns Cala2 and **Noks1**. A genus in common does not establish matching ASVs, strain identity or protection. If primary evidence remains unavailable, restrict the discussion to qualitative context and omit quantitative microbiome claims. The assembly comparison stands independently.
 
+## Heterozygosity
+
+[Historical figures and reanalysis](heterozygosity/README.md) · [Window counts](heterozygosity/windows.tsv)
+
+**Research question.** Does the apparent contrast between Cala2 and Noks persist when the comparison accounts for depth, callable sequence and reference choice? The historical window ranking changes with the denominator. Treat this as a reason to investigate, without assuming the isolates differ in genome-wide heterozygosity.
+
+1. **Resolve provenance.** Look for the original reference manifest, scaffold renaming key, library identifiers, pileup bin definitions and original analysis notes. Verify Noks versus Noks1. Keep Waco9 separate unless corresponding data are recovered. Check the [run register](docs/runs.tsv) without inferring historical identities from dates.
+2. **Separate two comparisons.** A historical replication needs the original coordinate system. A contemporary comparison needs documented versioned assemblies and matched library provenance. Distinguish the effect of changing the reference while holding reads fixed from that of changing the library while holding the reference fixed. Do not equate scaffolds by number.
+3. **Define the endpoint.** For a modern estimate report heterozygous sites per callable base with numerator and denominator for each isolate. Distinguish missing data from homozygosity. Address unequal depth, ambiguous mapping, repeats and representation of alternative haplotypes. Report the effect of restricting comparisons to shared callable sequence. Overlapping windows are descriptive, not independent replicates.
+4. **Decide manuscript scope.** A supplementary figure could pair regional heterozygosity with coverage and callable fraction if the result is robust. Otherwise retain the historical work as context and keep the assembly paper focused on contiguity. Do not infer loss of heterozygosity, ploidy or temporal change from these plots alone.
+
 ## Recheck the evidence
 
 From the repository root, the following read-only checks compare the summaries against their recorded inputs. Run each separately. Expect no differences.

@@ -1,0 +1,4 @@
+sample	scaffolds	windows	median_depth	pass_filter	zero_depth_pass	positive_bin50_pass	positive_depth_pass	positive_bin50_and_depth_pass	shared_coordinates	matched_pass_positive_depth	positive_bin50_matched
+Cala2	805	73487	203.1	29562	6942	1236	22620	1236	73300	2729	91
+Noks	804	73506	190.46880625	31383	6956	807	24427	807	73300	2729	28
+Emoy2	797	73464	30.46730654	13242	6963	262	6279	262	73300	2729	118
