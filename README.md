@@ -2,6 +2,8 @@
 
 This repository documents two assemblies of the Arabidopsis downy mildew oomycete (Hpa). It also preserves evidence of [bacteria recovered alongside Hpa](docs/associated_bacteria.md). All four bacterial genera reported in a companion project appear in a published survey of Hpa-associated microbiota.
 
+[Exeter 11671 · Cala and Nox](exeter-11671/README.md) documents library-level QC and duplicated Nanopore statistics across flow-cell labels.
+
 ## Assembly comparison
 
 The main change relative to the earlier drafts is contiguity. With a consistent 500 bp minimum, N50 increased **27.2-fold for Cala2** and **38.6-fold for Noks1**. Both earlier drafts and both cleaned assemblies had 99 complete BUSCO markers out of 100.
