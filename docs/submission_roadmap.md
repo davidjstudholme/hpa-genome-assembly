@@ -2,6 +2,10 @@
 
 Updated 14 December 2026. See [working text](manuscript_working_text.md) and [research handover](../RESEARCH_HANDOVER.md). The core paper is a Technical Resource describing improved assembly contiguity. Keep private drafts and unpublished student reports outside this public repository.
 
+## Author team
+
+The author team confirmed by David on 14 December 2026 comprises Mahmut Tor (University of Worcester), Tsz Yau Wong (University of Exeter; middle author), and David J. Studholme (University of Exeter). Provisional byline: Mahmut Tor, Tsz Yau Wong, David J. Studholme; confirm first/last-author order, corresponding author, exact affiliations and CRediT contributions before submission.
+
 ## P0 — essential before submission
 
 - [ ] Verify exact sequence identity between both cleaned FASTAs and GenBank version 2. Noks1 v2 and SAMN04161522 are listed publicly at https://www.ncbi.nlm.nih.gov/bioproject/298674. This establishes listing, not identity.
@@ -9,7 +13,8 @@ Updated 14 December 2026. See [working text](manuscript_working_text.md) and [re
 - [ ] Recover isolate provenance, propagation, DNA extraction, library preparation, instrument/basecalling details and actual run yields. Resolve the duplicated facility Nanopore summary and sample pooling using primary records; see [facility QC](../exeter-11671/README.md).
 - [ ] Document assembly selection rationale and exact executed software versions. Distinguish Flye assemblies from Trycycler subsampling.
 - [ ] Reconcile cleaning logs, exclusion lists, residual foreign sequence reports and deposited sequences. Document what was removed and why, rather than claiming absence of contamination.
-- [ ] Agree authorship, contributions, funding, acknowledgements and AI disclosure; merge verified working text into the private Word draft. Add page numbers to formatted drafts.
+- [x] Record the three-person author team and confirmed middle author.
+- [ ] Confirm final byline, corresponding author, affiliations, contributions, funding, acknowledgements and AI disclosure; merge verified working text into the private Word draft. Add page numbers to formatted drafts.
 - [ ] Confirm the journal template and data policy at submission: https://www.microbiologyresearch.org/prepare-an-article and https://www.microbiologyresearch.org/open-data.
 
 ## Deposit verification (local server)
