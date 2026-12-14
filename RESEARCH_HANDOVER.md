@@ -62,3 +62,7 @@ The first check uses archived reports. The second calculates ratios from the sum
 ## Revised manuscript scope (14 December 2026)
 
 Associated bacterial genomes are now a core resource, not an optional extension. See [bacterial deposits](docs/bacterial_deposits.tsv) and [associated bacteria](docs/associated_bacteria.md). Complete Cala2 inventory and reconcile Noks1_721 versus Hpa-346 before asserting identity. Compare against Goossens et al. PRJNA1011284 using ANI and aligned fraction; retain caveats about mapping denominators and biological function.
+
+## HAM comparison progress — 14 December 2026
+
+[Run instructions and resume point](docs/ham_comparison_workflow.md). Noks1 screenshot catalogue committed; five named entries independently corroborated by indexed NCBI project page. Cala2 and comparator inventory pending local download. Scripts run_ham_comparison.sh and catalogue_ham_genomes.py committed but not yet executed against real genomes. Next: run workflow, review catalogue and ANI/AF, reconcile Hpa-346 vs Noks1_721, then assess MAG quality and recover mapping evidence. No new ANI values yet. See also 2026 follow-up doi:10.1093/ismejo/wrag016.
