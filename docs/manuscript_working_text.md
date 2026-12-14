@@ -1,0 +1,59 @@
+# Improved genome assemblies of *Hyaloperonospora arabidopsidis* isolates Cala2 and Noks1
+
+Working text, 14 December 2026. Technical Resource proposed for *Access Microbiology*. This is a public evidence-based text module, not a replacement for the author-held private manuscript. Authors, affiliations and declarations remain to be agreed. Bracketed notes are editorial tasks, not findings.
+
+## Abstract
+
+*Hyaloperonospora arabidopsidis* is an obligately biotrophic oomycete pathogen of *Arabidopsis thaliana* and a model for studying plant immunity. We generated more contiguous genome assemblies of isolates Cala2 and Noks1 using Oxford Nanopore reads and Illumina short-read polishing. The cleaned assemblies span 72.29 and 72.08 Mb, respectively. Relative to the previous isolate-matched assemblies, N50 increased from 23.8 to 647.0 kb for Cala2 and from 19.3 to 746.9 kb for Noks1 (minimum sequence length 500 bp). All four assemblies contained 99 of 100 complete stramenopile BUSCO markers. These resources provide a less fragmented representation of the genomes for future comparative studies. [Verify identity with the deposited version 2 sequences before submission.]
+
+## Data summary
+
+The project records identify Cala2 with BioProject PRJNA297499 and assembly GCA_001414265.2, and Noks1 with PRJNA298674 and GCA_001414525.2. The Noks1 BioProject publicly lists version 2 and BioSample SAMN04161522 (checked 14 December 2026). Verify Cala2 BioSample, all run metadata and public accessibility; see [run register](runs.tsv). Workflow records and assessment summaries are available at https://github.com/davidjstudholme/hpa-genome-assembly. Cite a stable release or commit at submission.
+
+## Introduction
+
+The Arabidopsis–Hpa pathosystem has been widely used to examine genotype-specific plant immunity. The Emoy2 genome provided an early foundation for investigating oomycete obligate biotrophy (Baxter et al., 2010). Cala2 and Noks1 are particularly relevant because genetic studies using these isolates have examined the basis of race-specific interactions (https://doi.org/10.3389/fpls.2018.00265; https://doi.org/10.1111/nph.19790). Existing assemblies of these isolates are fragmented. Here we describe updated long-read-based assemblies and assess their contiguity and conserved gene representation against the previous isolate-matched drafts.
+
+## Methods
+
+### Sequencing and assembly
+
+[Recover source material, propagation, DNA extraction, library preparation, sequencing instruments and verified yield from primary records. Do not infer isolate identities from facility library suffixes.]
+
+The archived commands document retrieval of sequencing reads from SRA. Nanopore runs SRR34103947 (Cala2) and SRR34108134 (Noks1) were filtered using Filtlong (minimum length 1000 bases, keep percent 95). Trycycler subsample was used to generate 12 read subsets per isolate with an estimated genome size of 80 Mb. Independent assemblies were generated with Flye using the nano-hq option. BUSCO assessment and pairwise Mash comparisons were used to characterise alternative assemblies. The archived polishing commands identify assembly 07 for Cala2 and assembly 06 for Noks1 as the selected inputs; the rationale for selection requires confirmation. Trycycler was used for subsampling, not demonstrably for consensus assembly.
+
+The selected assemblies were polished with Medaka using filtered long reads and model r1041_e82_400bps_sup_v4.3.0. Paired Illumina reads from SRR33638434 and SRR33638551, respectively, were processed with Trim Galore (quality threshold 30) and used for short-read polishing with Pypolca in careful mode. Archived environment snapshots list Flye 2.9.5, Trycycler 0.5.5, Medaka 2.0.1 and Pypolca 0.3.1; confirm actual execution versions against logs.
+
+### Cleaning and assessment
+
+The cleaning command records show exclusion of listed sequences from the polished assemblies with SeqKit. [Describe the evidence and criteria used to decide exclusions; reconcile remaining contamination reports with final submitted sequences.] Assembly statistics were obtained using QUAST (environment lists 5.3.0); the archived report applies a 500 bp threshold for the main contiguity statistics. BUSCO 6.0.0 assessment used the stramenopiles_odb10 dataset (100 markers). Total lengths include all records. Earlier isolate-matched assemblies and additional public assemblies were assessed for comparison.
+
+## Results and discussion
+
+The cleaned Cala2 and Noks1 assemblies contain 346 and 343 sequence records, respectively. At a minimum length of 500 bp, the counts are 346 and 338. N50 increased 27.16-fold and 38.64-fold relative to their respective earlier assemblies. All four assemblies contain 99 complete BUSCO markers. Cala2 changed from 99 single-copy markers to 98 single-copy and one duplicated marker; Noks1 retained 98 single-copy and one duplicated marker. No fragmented markers were detected in these four assemblies. These results demonstrate improved contiguity without a change in total conserved marker recovery. They do not independently establish base accuracy, chromosome completeness or haplotype resolution.
+
+| Isolate/version | Total bp | All records | Records >=500 bp | N50 >=500 bp | BUSCO C/S/D/F/M (n=100) |
+|---|---:|---:|---:|---:|---|
+| Cala2 v1 | 70,257,463 | 9,283 | 9,278 | 23,816 | 99/99/0/0/1 |
+| Cala2 cleaned | 72,288,042 | 346 | 346 | 646,952 | 99/98/1/0/1 |
+| Noks1 v1 | 74,456,230 | 12,086 | 12,086 | 19,328 | 99/98/1/0/1 |
+| Noks1 cleaned | 72,075,754 | 343 | 338 | 746,920 | 99/98/1/0/1 |
+
+Source: [archived assembly metrics](assembly_metrics.tsv). C complete; S single-copy; D duplicated; F fragmented; M missing. Cleaned sequences are not yet verified identical to GenBank v2.
+
+## Limitations and scope
+
+These are draft assemblies rather than demonstrated chromosome-level assemblies. Differences in total assembly length may reflect representation of repeats, haplotypes, or excluded sequences; the causes are not established. Annotation transfer should be described separately once its exact inputs, outputs and validation are documented. Historical heterozygosity and associated bacteria are optional extensions, not prerequisites for the core assembly resource. No quantitative bacterial or heterozygosity claims are included pending resolution of the issues in the handover.
+
+## Declarations
+
+[Author contributions; funding; conflicts; acknowledgements; AI assistance disclosure if required; data availability. Confirm with all authors. Include page numbers in future formatted drafts.]
+
+## Reference leads
+
+- Baxter et al. (2010), Signatures of adaptation to obligate biotrophy in the Hyaloperonospora arabidopsidis genome. https://pubmed.ncbi.nlm.nih.gov/21148394/
+- A Suppressor/Avirulence Gene Combination in Hyaloperonospora arabidopsidis Determines Race Specificity in Arabidopsis thaliana (2018). https://doi.org/10.3389/fpls.2018.00265
+- ATR2Cala2 from Arabidopsis-infecting downy mildew requires 4 TIR-NLR immune receptors for full recognition (2024). https://doi.org/10.1111/nph.19790
+- Add verified software citations and original assembly references in Zotero.
+- Journal guidance: https://www.microbiologyresearch.org/article-types and https://www.microbiologyresearch.org/open-data
+
