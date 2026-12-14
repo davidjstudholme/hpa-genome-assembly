@@ -111,3 +111,5 @@ pypolca.vcf
 
 # Local downloaded assembly verification and reassessment workspace
 /deposit_check/
+
+/ham_workdir/
