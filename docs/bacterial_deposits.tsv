@@ -1,0 +1,7 @@
+source_hpa	bioproject	isolate	ncbi_taxon	assembly	wgs	biosample	chromosomes_reported	genus_overlap_Fig1f
+Noks1	PRJNA298674	Hpa-609	Acidovorax sp.	GCA_056989755.1	JBXRSB000000000	SAMN50023108	1	Acidovorax a4065; 52948
+Noks1	PRJNA298674	Hpa-508	Methylophilus sp.	GCA_056989795.1	JBXRSD000000000	SAMN50023147	1	Methylophilus e50db
+Noks1	PRJNA298674	Hpa-387	Pseudomonas sivasensis	GCA_056989735.1	JBXRSA000000000	SAMN50022551	1	Pseudomonas cf25d
+Noks1	PRJNA298674	Hpa-799	Sphingobium limneticum	GCA_056989775.1	JBXRSC000000000	SAMN50023145	2	Sphingobium ed6be
+Noks1	PRJNA298674	Hpa-800	Sphingobium sp.	GCA_056989815.1	JBXRSE000000000	SAMN50023514	1	Sphingobium ed6be
+Noks1	PRJNA298674	Hpa-346	Xanthomonas dyei	GCA_056989695.1	JBXRRZ000000000	SAMN50022287	1	Xanthomonas a0e1a
