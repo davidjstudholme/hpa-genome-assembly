@@ -1,6 +1,6 @@
 # Submission roadmap — Access Microbiology
 
-Updated 14 December 2026. See [working text](manuscript_working_text.md) and [research handover](../RESEARCH_HANDOVER.md). The core paper is a Technical Resource describing improved assembly contiguity. Keep private drafts and unpublished student reports outside this public repository.
+Updated 14 December 2026. See [working text](manuscript_working_text.md) and [research handover](../RESEARCH_HANDOVER.md). The core paper is a Technical Resource describing improved oomycete assemblies and associated bacterial genomes. Keep private drafts and unpublished student reports outside this public repository.
 
 ## Author team
 
@@ -39,9 +39,14 @@ The helper compares SHA-256 fingerprints of full uppercase sequences, including 
 - [ ] Prepare main table of isolate and library metadata; main table of assembly metrics; supplementary nine-assembly comparison. Add a figure only if it contributes beyond the table.
 - [ ] Complete software and biological references in Zotero; cite the 2010 Emoy2 genome and 2018/2024 genetic studies using these isolates.
 
+## Associated bacteria — core resource
+
+- [ ] Complete both BioProject bacterial accession inventories, reconcile local contig and deposit labels, recover assembly/circularisation and quality assessment records.
+- [ ] Compare deposited MAGs to Goossens et al. reference genomes (PRJNA1011284) using ANI and aligned fraction; distinguish genus overlap from strain identity.
+- [ ] Recover student mapping evidence and denominators; include a provisional or verified read-mapping table as appropriate.
+
 ## P2 — optional scope, not submission blockers
 
-- Associated bacteria: only include quantitative findings if primary mapping summaries, assignment denominators and contributor attribution are resolved. Otherwise discuss briefly or separately.
 - Historical heterozygosity: retain existing archive and methodological caveats. A new analysis is not required for an assembly-focused paper; avoid making unsupported ploidy or temporal claims.
 - Broader comparative genomics: reserve substantial new biological analyses for later work unless they answer a specific resource-validation question.
 
