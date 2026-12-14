@@ -8,7 +8,7 @@ The author team confirmed by David on 14 December 2026 comprises Mahmut Tor (Uni
 
 ## Abstract
 
-*Hyaloperonospora arabidopsidis* is an obligately biotrophic oomycete pathogen of *Arabidopsis thaliana* and a model for studying plant immunity. We generated more contiguous genome assemblies of isolates Cala2 and Noks1 using Oxford Nanopore reads and Illumina short-read polishing. The cleaned assemblies span 72.29 and 72.08 Mb, respectively. Relative to the previous isolate-matched assemblies, N50 increased from 23.8 to 647.0 kb for Cala2 and from 19.3 to 746.9 kb for Noks1 (minimum sequence length 500 bp). All four assemblies contained 99 of 100 complete stramenopile BUSCO markers. These resources provide a less fragmented representation of the genomes for future comparative studies. [Verify identity with the deposited version 2 sequences before submission.]
+*Hyaloperonospora arabidopsidis* is an obligately biotrophic oomycete pathogen of *Arabidopsis thaliana* and a model for studying plant immunity. We generated more contiguous genome assemblies of isolates Cala2 and Noks1 using Oxford Nanopore reads and Illumina short-read polishing. The deposited assemblies span 72.29 and 72.08 Mb, respectively. Relative to the previous isolate-matched assemblies, N50 increased from 23.8 to 647.0 kb for Cala2 and from 19.3 to 746.9 kb for Noks1 (minimum sequence length 500 bp). All four assemblies contained 99 of 100 complete stramenopile BUSCO markers. These resources provide a less fragmented representation of the genomes for future comparative studies. [N50 and BUSCO values currently refer to local cleaned FASTAs; repeat assessment on deposited v2 before submission.]
 
 ## Data summary
 
@@ -30,11 +30,11 @@ The selected assemblies were polished with Medaka using filtered long reads and 
 
 ### Cleaning and assessment
 
-The cleaning command records show exclusion of listed sequences from the polished assemblies with SeqKit. The exclusion lists match the archived NCBI screen's whole-record exclusion sets exactly (41 records for Cala2 and 106 for Noks1), including mitochondrial and foreign-organism assignments. NCBI also reported terminal adaptor matches in 11 and 10 records, respectively. The archived local commands do not explicitly trim these; verify the deposited versions before reporting final statistics. See [cleaning audit](cleaning_and_polishing_audit.md). Assembly statistics were obtained using QUAST (environment lists 5.3.0); the archived report applies a 500 bp threshold for the main contiguity statistics. BUSCO 6.0.0 assessment used the stramenopiles_odb10 dataset (100 markers). Total lengths include all records. Earlier isolate-matched assemblies and additional public assemblies were assessed for comparison.
+The cleaning command records show exclusion of listed sequences from the polished assemblies with SeqKit. The exclusion lists match the archived NCBI screen's whole-record exclusion sets exactly (41 records for Cala2 and 106 for Noks1), including mitochondrial and foreign-organism assignments. NCBI also reported terminal adaptor matches in 11 and 10 records, respectively. Exact sequence-multiset comparison confirmed that applying the reported terminal adaptor trims (354 and 334 bp, respectively) to the local cleaned assemblies reproduced the deposited assemblies without any unexplained differences. See [deposit verification](deposit_verification.md). See [cleaning audit](cleaning_and_polishing_audit.md). Assembly statistics were obtained using QUAST (environment lists 5.3.0); the archived report applies a 500 bp threshold for the main contiguity statistics. BUSCO 6.0.0 assessment used the stramenopiles_odb10 dataset (100 markers). Total lengths include all records. Earlier isolate-matched assemblies and additional public assemblies were assessed for comparison.
 
 ## Results and discussion
 
-The cleaned Cala2 and Noks1 assemblies contain 346 and 343 sequence records, respectively. At a minimum length of 500 bp, the counts are 346 and 338. N50 increased 27.16-fold and 38.64-fold relative to their respective earlier assemblies. All four assemblies contain 99 complete BUSCO markers. Cala2 changed from 99 single-copy markers to 98 single-copy and one duplicated marker; Noks1 retained 98 single-copy and one duplicated marker. No fragmented markers were detected in these four assemblies. These results demonstrate improved contiguity without a change in total conserved marker recovery. They do not independently establish base accuracy, chromosome completeness or haplotype resolution.
+The deposited Cala2 and Noks1 assemblies contain 346 and 343 sequence records and span 72,287,688 and 72,075,420 bp, respectively. The following contiguity and BUSCO comparison refers to the local cleaned FASTAs pending reassessment of the deposited versions. At a minimum length of 500 bp, the counts are 346 and 338. N50 increased 27.16-fold and 38.64-fold relative to their respective earlier assemblies. All four assemblies contain 99 complete BUSCO markers. Cala2 changed from 99 single-copy markers to 98 single-copy and one duplicated marker; Noks1 retained 98 single-copy and one duplicated marker. No fragmented markers were detected in these four assemblies. These results demonstrate improved contiguity without a change in total conserved marker recovery. They do not independently establish base accuracy, chromosome completeness or haplotype resolution.
 
 | Isolate/version | Total bp | All records | Records >=500 bp | N50 >=500 bp | BUSCO C/S/D/F/M (n=100) |
 |---|---:|---:|---:|---:|---|
@@ -43,7 +43,7 @@ The cleaned Cala2 and Noks1 assemblies contain 346 and 343 sequence records, res
 | Noks1 v1 | 74,456,230 | 12,086 | 12,086 | 19,328 | 99/98/1/0/1 |
 | Noks1 cleaned | 72,075,754 | 343 | 338 | 746,920 | 99/98/1/0/1 |
 
-Source: [archived assembly metrics](assembly_metrics.tsv). C complete; S single-copy; D duplicated; F fragmented; M missing. Cleaned sequences are not yet verified identical to GenBank v2.
+Source: [archived assembly metrics](assembly_metrics.tsv). C complete; S single-copy; D duplicated; F fragmented; M missing. GenBank v2 differs from the cleaned sequences solely by the verified terminal adaptor trims; the deposited lengths are given above.
 
 ## Limitations and scope
 
