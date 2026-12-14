@@ -1,4 +1,4 @@
-# Improved genome assemblies of *Hyaloperonospora arabidopsidis* isolates Cala2 and Noks1
+# Improved genome assemblies of *Hyaloperonospora arabidopsidis* isolates Cala2 and Noks1 and their associated bacteria
 
 Working text, 14 December 2026. Technical Resource proposed for *Access Microbiology*. This is a public evidence-based text module, not a replacement for the author-held private manuscript. Bracketed notes are editorial tasks, not findings.
 
@@ -8,7 +8,7 @@ The author team confirmed by David on 14 December 2026 comprises Mahmut Tör (Un
 
 ## Abstract
 
-*Hyaloperonospora arabidopsidis* is an obligately biotrophic oomycete pathogen of *Arabidopsis thaliana* and a model for studying plant immunity. We generated more contiguous genome assemblies of isolates Cala2 and Noks1 using Oxford Nanopore reads and Illumina short-read polishing. The deposited assemblies span 72.29 and 72.08 Mb, respectively. Relative to the previous isolate-matched assemblies, N50 increased from 23.8 to 647.0 kb for Cala2 and from 19.3 to 746.9 kb for Noks1 (minimum sequence length 500 bp). All four assemblies contained 99 of 100 complete stramenopile BUSCO markers. These resources provide a less fragmented representation of the genomes for future comparative studies. 
+*Hyaloperonospora arabidopsidis* is an obligately biotrophic oomycete pathogen of *Arabidopsis thaliana* and a model for studying plant immunity. We generated more contiguous genome assemblies of isolates Cala2 and Noks1 using Oxford Nanopore reads and Illumina short-read polishing. The deposited assemblies span 72.29 and 72.08 Mb, respectively. Relative to the previous isolate-matched assemblies, N50 increased from 23.8 to 647.0 kb for Cala2 and from 19.3 to 746.9 kb for Noks1 (minimum sequence length 500 bp). All four assemblies contained 99 of 100 complete stramenopile BUSCO markers. Bacterial genomes recovered from the same datasets were deposited separately. Six bacterial assemblies listed under the Noks1 BioProject represent five genera previously reported in Hpa-associated microbiota. These resources support comparative studies of the pathogen and its associated microbiota. 
 
 ## Data summary
 
@@ -17,6 +17,8 @@ The project records identify Cala2 with BioProject PRJNA297499 and assembly GCA_
 ## Introduction
 
 The Arabidopsis–Hpa pathosystem has been widely used to examine genotype-specific plant immunity. The Emoy2 genome provided an early foundation for investigating oomycete obligate biotrophy (Baxter et al., 2010). Cala2 and Noks1 are particularly relevant because genetic studies using these isolates have examined the basis of race-specific interactions (https://doi.org/10.3389/fpls.2018.00265; https://doi.org/10.1111/nph.19790). The 2018 study also reported PCR-based gap filling at a locus in the Emoy2 assembly, illustrating the practical limitations of fragmented genomic resources. The 2024 study explicitly used the earlier Cala2 and Noks1 assembly accessions GCA_001414265.1 and GCA_001414525.1. Existing assemblies of these isolates are fragmented. Here we describe updated long-read-based assemblies and assess their contiguity and conserved gene representation against the previous isolate-matched drafts.
+
+Goossens et al. (2023) demonstrated recurrent Hpa-associated microbiota (HAM) in Cala2 and Noco2 cultures and detected related bacteria in historical metagenomes, including Cala2. We also catalogue bacterial genomes recovered alongside the two oomycete isolates and assess taxonomic overlap with that study.
 
 ## Methods
 
@@ -45,9 +47,13 @@ The deposited Cala2 and Noks1 assemblies contain 346 and 343 sequence records an
 
 Source: [archived baseline metrics](assembly_metrics.tsv) and [deposited v2 metrics](deposited_v2_metrics.tsv). C complete; S single-copy; D duplicated; F fragmented; M missing. GenBank v2 differs from the cleaned sequences solely by the verified terminal adaptor trims; the deposited lengths are given above.
 
+## Associated bacterial genome resources
+
+The Noks1 BioProject lists six bacterial assemblies, labelled complete genomes by NCBI: see [accession table](bacterial_deposits.tsv). All five represented genera (Acidovorax, Methylophilus, Pseudomonas, Sphingobium and Xanthomonas) occur among the enriched taxa in Goossens et al. (2023), Fig. 1f. Three include core HAM ASVs in Fig. 2e. The selected five MAGs in the student study represent a different subset, including Cala2 Hpa-523 and Noks1_721; reconcile local-to-deposit identities and recover the complete Cala2 catalogue. These are metagenome-derived sequences, not cultured isolates. The overlap is at genus level; direct ANI and aligned fraction comparisons with PRJNA1011284 are required to evaluate strain relatedness. No protective effect or physical association with spores is inferred. See [associated bacteria evidence](associated_bacteria.md).
+
 ## Limitations and scope
 
-These are draft assemblies rather than demonstrated chromosome-level assemblies. Differences in total assembly length may reflect representation of repeats, haplotypes, or excluded sequences; the causes are not established. Annotation transfer should be described separately once its exact inputs, outputs and validation are documented. Local Liftoff transfer from Ensembl Protists release 63 Emoy2 using -copies yielded 14,041 and 14,100 gene features. Subsequent curated BRAKER4 submission packages exist, but final annotation release and validation remain unresolved. See [annotation evidence](annotation_evidence.md). Historical heterozygosity and associated bacteria are optional extensions, not prerequisites for the core assembly resource. No quantitative bacterial or heterozygosity claims are included pending resolution of the issues in the handover.
+These are draft assemblies rather than demonstrated chromosome-level assemblies. Differences in total assembly length may reflect representation of repeats, haplotypes, or excluded sequences; the causes are not established. Annotation transfer should be described separately once its exact inputs, outputs and validation are documented. Local Liftoff transfer from Ensembl Protists release 63 Emoy2 using -copies yielded 14,041 and 14,100 gene features. Subsequent curated BRAKER4 submission packages exist, but final annotation release and validation remain unresolved. See [annotation evidence](annotation_evidence.md). Associated bacterial genomes are a core resource output. Quantitative mapping results remain provisional pending denominator and provenance checks. Historical heterozygosity is optional.
 
 ## Declarations
 
@@ -59,6 +65,7 @@ These are draft assemblies rather than demonstrated chromosome-level assemblies.
 - A Suppressor/Avirulence Gene Combination in Hyaloperonospora arabidopsidis Determines Race Specificity in Arabidopsis thaliana (2018). https://doi.org/10.3389/fpls.2018.00265
 - ATR2Cala2 from Arabidopsis-infecting downy mildew requires 4 TIR-NLR immune receptors for full recognition (2024). https://doi.org/10.1111/nph.19790
 - Shumate A, Salzberg SL (2021). Liftoff: accurate mapping of gene annotations. Bioinformatics 37:1639–1643. https://doi.org/10.1093/bioinformatics/btaa1016
+- Goossens P et al. (2023). Obligate biotroph downy mildew consistently induces near-identical protective microbiomes in Arabidopsis thaliana. Nature Microbiology 8:2349–2364. https://doi.org/10.1038/s41564-023-01502-y
 - Add verified software citations and original assembly references in Zotero.
 - Journal guidance: https://www.microbiologyresearch.org/article-types and https://www.microbiologyresearch.org/open-data
 
