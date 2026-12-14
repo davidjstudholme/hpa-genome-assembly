@@ -15,7 +15,7 @@ User-run NCBI Datasets download and sequence-multiset comparison, reported 14 De
 | Net bases removed | 354 | 334 |
 | Exact sequence multiset match | false | false |
 
-The number of changed records and net length differences agree exactly with the terminal adaptor-trimming instructions in the [archived NCBI reports](cleaning_and_polishing_audit.md). This strongly supports but does not prove that trimming is the sole difference.
+The number of changed records and net length differences agree exactly with the terminal adaptor-trimming instructions in the [archived NCBI reports](cleaning_and_polishing_audit.md). The subsequent exact sequence comparison below confirms that the specified terminal trims are the sole sequence differences (ignoring identifiers and record order).
 
 ## Confirm exact sequence equivalence after expected trimming
 
@@ -26,4 +26,14 @@ python3 scripts/verify_adaptor_trimming.py final_assemblies/Cala2.assembly.clean
 python3 scripts/verify_adaptor_trimming.py final_assemblies/Noks1.assembly.cleaned.fasta.gz deposit_check/ncbi_dataset/data/GCA_001414525.2/*_genomic.fna Noks1.06.cleaning/Contamination.txt
 ```
 
-The new helper applies each report's one-based inclusive terminal adaptor interval in memory to the named local record and compares exact sequence multisets independent of identifiers or order. It has not yet been executed against these genomes. If successful, record the outputs and compute definitive QUAST and BUSCO statistics on downloaded v2 FASTAs before updating manuscript values. The total lengths and record counts above already describe deposited sequences; historical N50 and BUSCO values still describe local cleaned FASTAs.
+The new helper applies each report's one-based inclusive terminal adaptor interval in memory to the named local record and compares exact sequence multisets independent of identifiers or order. Executed successfully by David on 14 December 2026 (script commit 0593c61). Results:
+
+| Metric | Cala2 | Noks1 |
+|---|---:|---:|
+| trimmed_records | 11 | 10 |
+| removed_bases | 354 | 334 |
+| expected_only_records | 0 | 0 |
+| deposited_only_records | 0 | 0 |
+| exact_match_after_trimming | true | true |
+
+Recompute QUAST and BUSCO on downloaded v2 FASTAs before finalising their contiguity and completeness values. The total lengths and record counts above already describe deposited sequences; historical N50 and BUSCO values still describe local cleaned FASTAs.
