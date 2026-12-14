@@ -8,6 +8,10 @@ The working format is an *Access Microbiology* Technical Resource. The working t
 
 **First task:** check the two version 2 GenBank records against the cleaned files named in the archived reports. Until confirmed, attribute table values to the cleaned assemblies. If the deposited sequences differ, retain both versions and state which version each result describes. The assembly comparison can be drafted while that check is pending.
 
+## Authors
+
+The author team confirmed by David on 14 December 2026 comprises Mahmut Tor (University of Worcester), Tsz Yau Wong (University of Exeter; middle author), and David J. Studholme (University of Exeter). Provisional byline: Mahmut Tor, Tsz Yau Wong, David J. Studholme; confirm first/last-author order, corresponding author, exact affiliations and CRediT contributions before submission.
+
 ## Evidence for the paper
 
 | Section | Source and defensible claim | Remaining work |
