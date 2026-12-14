@@ -8,11 +8,12 @@ The author team confirmed by David on 14 December 2026 comprises Mahmut Tor (Uni
 
 ## P0 — essential before submission
 
-- [ ] Verify exact sequence identity between both cleaned FASTAs and GenBank version 2. Noks1 v2 and SAMN04161522 are listed publicly at https://www.ncbi.nlm.nih.gov/bioproject/298674. This establishes listing, not identity.
+- [x] Verify both GenBank v2 assemblies: exact match after applying documented NCBI terminal adaptor trims. See [verification results](deposit_verification.md).
+- [ ] Repeat QUAST and BUSCO on deposited v2 FASTAs with matching settings.
 - [ ] Confirm Cala2 BioSample, all seven run records, technologies, library relationships and public availability. Distinguish input reads from historical comparisons and unused downloads.
 - [ ] Recover isolate provenance, propagation, DNA extraction, library preparation, instrument/basecalling details and actual run yields. Resolve the duplicated facility Nanopore summary and sample pooling using primary records; see [facility QC](../exeter-11671/README.md).
 - [ ] Document assembly selection rationale and exact executed software versions. Distinguish Flye assemblies from Trycycler subsampling.
-- [ ] Reconcile cleaning logs, exclusion lists, residual foreign sequence reports and deposited sequences. Document what was removed and why, rather than claiming absence of contamination.
+- [x] Reconcile archived cleaning lists and deposited sequences; see [cleaning audit](cleaning_and_polishing_audit.md). Do not claim absence of contamination.
 - [x] Record the three-person author team and confirmed middle author.
 - [ ] Confirm final byline, corresponding author, affiliations, contributions, funding, acknowledgements and AI disclosure; merge verified working text into the private Word draft. Add page numbers to formatted drafts.
 - [ ] Confirm the journal template and data policy at submission: https://www.microbiologyresearch.org/prepare-an-article and https://www.microbiologyresearch.org/open-data.
@@ -29,7 +30,7 @@ python3 scripts/verify_deposited_assemblies.py final_assemblies/Cala2.assembly.c
 python3 scripts/verify_deposited_assemblies.py final_assemblies/Noks1.assembly.cleaned.fasta.gz deposit_check/ncbi_dataset/data/GCA_001414525.2/*_genomic.fna
 ```
 
-The helper compares SHA-256 fingerprints of full uppercase sequences, including multiplicity; record ordering and identifiers are ignored, but orientation and sequence edits are not. Exit 0 means identical sequence multisets, exit 1 means mismatch. If different, inspect unmatched sequences and repeat QUAST/BUSCO on the deposited versions with matched settings. Save the text output, retrieval date and accession versions; do not commit the downloaded genome archive or duplicate FASTAs. The helper has not been run on the actual genomes during this update.
+The helper compares SHA-256 fingerprints of full uppercase sequences, including multiplicity; record ordering and identifiers are ignored, but orientation and sequence edits are not. Exit 0 means identical sequence multisets, exit 1 means mismatch. If different, inspect unmatched sequences and repeat QUAST/BUSCO on the deposited versions with matched settings. Save the text output, retrieval date and accession versions; do not commit the downloaded genome archive or duplicate FASTAs. Both comparisons have been run; the subsequent [exact trim verification](deposit_verification.md) passed for both isolates.
 
 ## P1 — strengthen the resource
 
@@ -46,4 +47,4 @@ The helper compares SHA-256 fingerprints of full uppercase sequences, including 
 
 ## Next handover
 
-Begin with the deposit verification above, then fill the sequencing provenance gaps. Do not rerun the historical commands.sh wholesale. Preserve the distinction between cleaned and deposited sequences until verified.
+Deposit verification is complete. Next repeat QUAST and BUSCO on deposited v2 FASTAs, then recover annotation and sequencing provenance. Do not rerun the historical commands.sh wholesale.
