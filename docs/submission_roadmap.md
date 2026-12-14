@@ -9,7 +9,7 @@ The author team confirmed by David on 14 December 2026 comprises Mahmut Tor (Uni
 ## P0 — essential before submission
 
 - [x] Verify both GenBank v2 assemblies: exact match after applying documented NCBI terminal adaptor trims. See [verification results](deposit_verification.md).
-- [ ] Repeat QUAST and BUSCO on deposited v2 FASTAs with matching settings.
+- [x] Recalculate deposited v2 contiguity directly from FASTA at 500 bp cutoff; repeat BUSCO 6.0.0 with stramenopiles_odb10. [Results](deposited_v2_metrics.tsv). QUAST report was absent; direct FASTA statistics replace it. Investigate internal stops (25/24 complete markers).
 - [ ] Confirm Cala2 BioSample, all seven run records, technologies, library relationships and public availability. Distinguish input reads from historical comparisons and unused downloads.
 - [ ] Recover isolate provenance, propagation, DNA extraction, library preparation, instrument/basecalling details and actual run yields. Resolve the duplicated facility Nanopore summary and sample pooling using primary records; see [facility QC](../exeter-11671/README.md).
 - [ ] Document assembly selection rationale and exact executed software versions. Distinguish Flye assemblies from Trycycler subsampling.
@@ -47,4 +47,4 @@ The helper compares SHA-256 fingerprints of full uppercase sequences, including 
 
 ## Next handover
 
-Deposit verification is complete. Next repeat QUAST and BUSCO on deposited v2 FASTAs, then recover annotation and sequencing provenance. Do not rerun the historical commands.sh wholesale.
+Deposit verification is complete. Deposited v2 metrics and BUSCO are complete. Circulate review draft; resolve annotation and sequencing provenance before submission. Do not rerun the historical commands.sh wholesale.
