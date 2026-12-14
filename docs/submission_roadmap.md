@@ -1,5 +1,24 @@
 # Submission roadmap — Access Microbiology
 
+## Current resume point — co-author review underway (14 December 2026)
+
+**Use this section as the authoritative current status; it supersedes earlier dated plans and provisional manuscript versions below.**
+
+David emailed the same private Word manuscript, `Hpa_Access_Microbiology_coauthor_review_v6.docx`, separately to Tsz Yau Wong and Mahmut Tör on 14 December 2026. Await their responses. Version 6 is the fixed baseline for review (official Microbiology Society Other_research_template_2024.docx, 11 numbered pages, four tables and ANI/AF figure). It is available in the prior ChatGPT conversation/file history or from David; do not publish the private draft, student report or correspondence to this public repository. Confirmed byline: Tsz Yau Wong, Mahmut Tör, David J. Studholme (corresponding author). No new manuscript revision or computational analysis requested while awaiting replies.
+
+### On resumption
+
+1. Obtain both co-authors' comments and the actual circulated v6 Word file (retrieve from file history if available). Revise from v6, not from older versions or the public working text. Keep official template, automatic section/page numbering, tables, figure and confirmed byline.
+2. Explicitly state in the final manuscript that Tsz Yau Wong undertook her work as an undergraduate student research project under David J. Studholme's supervision. Suggested acknowledgement/contribution wording: “Tsz Yau Wong undertook the bacterial genome investigations as part of an undergraduate research project under the supervision of David J. Studholme.” Refine description of her specific analyses with her feedback; do not invent CRediT roles.
+3. Incorporate Mahmut's biological material, propagation, spore collection and DNA extraction details, and Tsz Yau's bacterial assembly/read-mapping methodology and interpretation. Confirm affiliations, contributions and declarations with the authors.
+4. Funding statement is provisional and expected to need revision. Confirm which project grants actually supported this work, including user-supplied BB/T010916/1 and candidate BB/V014609/1, and instrument-specific sequencing facility awards. Preserve the University of Exeter Rights Retention statement verbatim in acknowledgements and cover letter, CC BY 4.0, and Data Summary. Do not treat the candidate grant as confirmed.
+5. **David will manually insert Zotero citations in Word.** Keep clear citation placeholders or author/year/DOI reference leads until then; do not fabricate Zotero field codes or lock in manually numbered citations. Preserve any Zotero fields already inserted during later edits. Verify bibliography and citation ordering after Zotero insertion.
+6. Check NCBI response to Hpa-800 suppression request and public release status of Liftoff annotation. BRAKER4 was not submitted and is out of scope. Keep annotation-quality caveats and genome-mode BUSCO internal-stop caveat; resolve remaining methodological questions without expanding scope unnecessarily.
+7. Finalise manuscript and prepare covering letter only after review; check journal guidance and Read & Publish eligibility at submission. Retain accepted-manuscript ORE/Symplectic deposit requirement.
+
+Scientific analyses are substantially complete. Outstanding issues are author feedback, provenance/metadata, funding, citation insertion, annotation availability and NCBI confirmation. Do not restart completed ANI, CheckM2, MUMmer or assembly analyses absent a specific reason.
+
+
 Updated 14 December 2026. See [working text](manuscript_working_text.md) and [research handover](../RESEARCH_HANDOVER.md). The core paper is a Technical Resource describing improved oomycete assemblies and associated bacterial genomes. Keep private drafts and unpublished student reports outside this public repository.
 
 ## Author team
