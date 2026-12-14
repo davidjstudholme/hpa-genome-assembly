@@ -108,3 +108,6 @@ pypolca.vcf
 *.fasta.bwt
 *.fasta.sa
 *.fasta.pac
+
+# Local downloaded assembly verification and reassessment workspace
+/deposit_check/
