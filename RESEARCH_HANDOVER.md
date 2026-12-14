@@ -58,3 +58,7 @@ python3 scripts/paired_comparisons.py | diff -u docs/paired_comparisons.tsv -
 ```
 
 The first check uses archived reports. The second calculates ratios from the summary table. Neither verifies a remote deposit. Preserve the commit identifier, retrieval dates and source versions when updating the manuscript tables. Do not execute the historical command archive as a batch.
+
+## Revised manuscript scope (14 December 2026)
+
+Associated bacterial genomes are now a core resource, not an optional extension. See [bacterial deposits](docs/bacterial_deposits.tsv) and [associated bacteria](docs/associated_bacteria.md). Complete Cala2 inventory and reconcile Noks1_721 versus Hpa-346 before asserting identity. Compare against Goossens et al. PRJNA1011284 using ANI and aligned fraction; retain caveats about mapping denominators and biological function.
