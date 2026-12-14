@@ -40,3 +40,9 @@ The [related oomycete scripts](https://github.com/davidjstudholme/heterozygosity
 ## Reproducibility
 
 The command record includes machine-specific paths, file removal and manual assembly decisions. Review it before rerunning; it is not an unattended pipeline. Distinguish intermediate assemblies from the selected final sequences. Record accession versions and assembly provenance when reusing these data.
+
+## Manuscript preparation
+
+[Working manuscript text](docs/manuscript_working_text.md) · [Submission roadmap and deposit verification](docs/submission_roadmap.md)
+
+Target: *Access Microbiology*, Technical Resource. The public working text is an evidence-based module for the private author-held manuscript; unresolved claims remain marked.
