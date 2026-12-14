@@ -1,6 +1,10 @@
 # Improved genome assemblies of *Hyaloperonospora arabidopsidis* isolates Cala2 and Noks1
 
-Working text, 14 December 2026. Technical Resource proposed for *Access Microbiology*. This is a public evidence-based text module, not a replacement for the author-held private manuscript. Authors, affiliations and declarations remain to be agreed. Bracketed notes are editorial tasks, not findings.
+Working text, 14 December 2026. Technical Resource proposed for *Access Microbiology*. This is a public evidence-based text module, not a replacement for the author-held private manuscript. Bracketed notes are editorial tasks, not findings.
+
+## Authors
+
+The author team confirmed by David on 14 December 2026 comprises Mahmut Tor (University of Worcester), Tsz Yau Wong (University of Exeter; middle author), and David J. Studholme (University of Exeter). Provisional byline: Mahmut Tor, Tsz Yau Wong, David J. Studholme; confirm first/last-author order, corresponding author, exact affiliations and CRediT contributions before submission.
 
 ## Abstract
 
