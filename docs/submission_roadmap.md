@@ -1,0 +1,44 @@
+# Submission roadmap — Access Microbiology
+
+Updated 14 December 2026. See [working text](manuscript_working_text.md) and [research handover](../RESEARCH_HANDOVER.md). The core paper is a Technical Resource describing improved assembly contiguity. Keep private drafts and unpublished student reports outside this public repository.
+
+## P0 — essential before submission
+
+- [ ] Verify exact sequence identity between both cleaned FASTAs and GenBank version 2. Noks1 v2 and SAMN04161522 are listed publicly at https://www.ncbi.nlm.nih.gov/bioproject/298674. This establishes listing, not identity.
+- [ ] Confirm Cala2 BioSample, all seven run records, technologies, library relationships and public availability. Distinguish input reads from historical comparisons and unused downloads.
+- [ ] Recover isolate provenance, propagation, DNA extraction, library preparation, instrument/basecalling details and actual run yields. Resolve the duplicated facility Nanopore summary and sample pooling using primary records; see [facility QC](../exeter-11671/README.md).
+- [ ] Document assembly selection rationale and exact executed software versions. Distinguish Flye assemblies from Trycycler subsampling.
+- [ ] Reconcile cleaning logs, exclusion lists, residual foreign sequence reports and deposited sequences. Document what was removed and why, rather than claiming absence of contamination.
+- [ ] Agree authorship, contributions, funding, acknowledgements and AI disclosure; merge verified working text into the private Word draft. Add page numbers to formatted drafts.
+- [ ] Confirm the journal template and data policy at submission: https://www.microbiologyresearch.org/prepare-an-article and https://www.microbiologyresearch.org/open-data.
+
+## Deposit verification (local server)
+
+From the repository root, using NCBI Datasets CLI and Python 3, run each command separately and stop if it fails. Use a new directory if the indicated output already exists.
+
+```bash
+mkdir -p deposit_check
+datasets download genome accession GCA_001414265.2 GCA_001414525.2 --include genome --filename deposit_check/genomes.zip
+unzip deposit_check/genomes.zip -d deposit_check
+python3 scripts/verify_deposited_assemblies.py final_assemblies/Cala2.assembly.cleaned.fasta.gz deposit_check/ncbi_dataset/data/GCA_001414265.2/*_genomic.fna
+python3 scripts/verify_deposited_assemblies.py final_assemblies/Noks1.assembly.cleaned.fasta.gz deposit_check/ncbi_dataset/data/GCA_001414525.2/*_genomic.fna
+```
+
+The helper compares SHA-256 fingerprints of full uppercase sequences, including multiplicity; record ordering and identifiers are ignored, but orientation and sequence edits are not. Exit 0 means identical sequence multisets, exit 1 means mismatch. If different, inspect unmatched sequences and repeat QUAST/BUSCO on the deposited versions with matched settings. Save the text output, retrieval date and accession versions; do not commit the downloaded genome archive or duplicate FASTAs. The helper has not been run on the actual genomes during this update.
+
+## P1 — strengthen the resource
+
+- [ ] Quantify improvements in contiguity using the existing paired table and confirm report provenance. Consider read mapping and independent k-mer-based assessment of completeness/consensus accuracy if suitable reads are available. Report limitations and avoid conflating BUSCO with sequence accuracy.
+- [ ] Recover annotation-transfer records (reference annotation version, exact assembly inputs, software versions and parameters, mapped/unmapped/duplicated feature counts and submission validation). Distinguish transferred gene models from de novo predictions. Verify final annotation corresponds to deposited assembly.
+- [ ] Prepare main table of isolate and library metadata; main table of assembly metrics; supplementary nine-assembly comparison. Add a figure only if it contributes beyond the table.
+- [ ] Complete software and biological references in Zotero; cite the 2010 Emoy2 genome and 2018/2024 genetic studies using these isolates.
+
+## P2 — optional scope, not submission blockers
+
+- Associated bacteria: only include quantitative findings if primary mapping summaries, assignment denominators and contributor attribution are resolved. Otherwise discuss briefly or separately.
+- Historical heterozygosity: retain existing archive and methodological caveats. A new analysis is not required for an assembly-focused paper; avoid making unsupported ploidy or temporal claims.
+- Broader comparative genomics: reserve substantial new biological analyses for later work unless they answer a specific resource-validation question.
+
+## Next handover
+
+Begin with the deposit verification above, then fill the sequencing provenance gaps. Do not rerun the historical commands.sh wholesale. Preserve the distinction between cleaned and deposited sequences until verified.
