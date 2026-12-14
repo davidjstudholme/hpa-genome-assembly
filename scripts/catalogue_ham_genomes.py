@@ -51,6 +51,8 @@ def main():
                 bp, n, gc, ambiguous = fasta_stats(path)
                 if name.lower().startswith("hyaloperonospora") or acc.split(".")[0] in {"GCA_001414265","GCA_001414525"}:
                     role = "excluded_oomycete"
+                elif acc.startswith("GCF_"):
+                    role = "excluded_refseq_copy"
                 elif project == "PRJNA1011284":
                     role = "reference_candidate"
                     reference.append(str(path))
