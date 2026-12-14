@@ -53,3 +53,7 @@ The helper compares SHA-256 fingerprints of full uppercase sequences, including 
 ## Next handover
 
 Deposit verification is complete. Deposited v2 metrics and BUSCO are complete. Circulate review draft; resolve annotation and sequencing provenance before submission. Do not rerun the historical commands.sh wholesale.
+
+## HAM comparison progress — 14 December 2026
+
+[Run instructions and resume point](ham_comparison_workflow.md). Noks1 screenshot catalogue committed; five named entries independently corroborated by indexed NCBI project page. Cala2 and comparator inventory pending local download. Scripts run_ham_comparison.sh and catalogue_ham_genomes.py committed but not yet executed against real genomes. Next: run workflow, review catalogue and ANI/AF, reconcile Hpa-346 vs Noks1_721, then assess MAG quality and recover mapping evidence. No new ANI values yet. See also 2026 follow-up doi:10.1093/ismejo/wrag016.
