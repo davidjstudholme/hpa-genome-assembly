@@ -6,7 +6,7 @@ Prepared 12 December 2026. [Evidence snapshot](https://github.com/davidjstudholm
 
 The working format is an *Access Microbiology* Technical Resource. The working title is **Improved genome assemblies of *Hyaloperonospora arabidopsidis* isolates Cala2 and Noks1**. Confirm the target and current author guidance before submission. Start from the latest author-held Word draft. It includes template instructions, a provisional data statement, a software list and several outline headings. Keep private drafts and the student report outside this repository.
 
-**First task:** check the two version 2 GenBank records against the cleaned files named in the archived reports. Until confirmed, attribute table values to the cleaned assemblies. If the deposited sequences differ, retain both versions and state which version each result describes. The assembly comparison can be drafted while that check is pending.
+**Current next task:** repeat QUAST and BUSCO on deposited version 2 genomes. [Deposit verification](docs/deposit_verification.md) completed 14 December 2026: exact sequence identity after expected terminal adaptor trimming (Cala2 354 bp, Noks1 334 bp). Historical N50/BUSCO statistics still describe the local cleaned FASTAs. Next recover annotation and sequencing provenance.
 
 ## Authors
 
