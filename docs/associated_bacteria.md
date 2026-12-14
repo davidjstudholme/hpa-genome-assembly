@@ -22,3 +22,9 @@ The report compares four Illumina libraries identified in the [run register](run
 ## Published comparison
 
 Goossens P et al. (2023). [Obligate biotroph downy mildew consistently induces near-identical protective microbiomes in Arabidopsis thaliana](https://doi.org/10.1038/s41564-023-01502-y). *Nature Microbiology* **8**, 2349–2364. Figures 1 and 2 describe amplicon enrichment. Figure 3 examines seven previously published Hpa metagenomes.
+
+## Deposited bacterial resources (scope expanded 14 December 2026)
+
+The author-supplied NCBI BioProject PRJNA298674 screenshot lists six bacterial assemblies, all classified by NCBI as complete genomes, alongside the Noks1 oomycete. See [accession catalogue](bacterial_deposits.tsv). These six deposits span five genera, all represented in Goossens et al. Fig. 1f; three (Acidovorax, Sphingobium, Xanthomonas) include the core ASVs in Fig. 2e. The screenshot gives Hpa-346 as Xanthomonas dyei, whereas the student report examined Noks1_721. Do not equate these records without sequence comparison. The Cala2 bacterial deposits require a full BioProject inventory; Hpa-523 is reported in the student project. The six listed deposits are not the same set as the five MAGs selected for read mapping. NCBI records have not been independently retrieved in this update.
+
+Goossens et al. also reanalysed seven earlier Hpa metagenomes, including Cala2, and found evidence of multiple HAM genomes (Fig. 3). Thus comparison with historical Cala2 is not independent of all their data. Their deposited bacterial reference genomes are in PRJNA1011284. Prioritise pairwise ANI with aligned fraction against these reference genomes, especially Xanthomonas, Acidovorax and Sphingobium, and reconcile local MAG identifiers with GenBank accessions. Genus overlap is supported now; strain-level identity and protective effects are not demonstrated for our MAGs.
