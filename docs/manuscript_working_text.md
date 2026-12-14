@@ -4,11 +4,11 @@ Working text, 14 December 2026. Technical Resource proposed for *Access Microbio
 
 ## Authors
 
-The author team confirmed by David on 14 December 2026 comprises Mahmut Tor (University of Worcester), Tsz Yau Wong (University of Exeter; middle author), and David J. Studholme (University of Exeter). Provisional byline: Mahmut Tor, Tsz Yau Wong, David J. Studholme; confirm first/last-author order, corresponding author, exact affiliations and CRediT contributions before submission.
+The author team confirmed by David on 14 December 2026 comprises Mahmut Tör (University of Worcester), Tsz Yau Wong (University of Exeter; middle author), and David J. Studholme (University of Exeter). Provisional byline: Mahmut Tör, Tsz Yau Wong, David J. Studholme; confirm first/last-author order, corresponding author, exact affiliations and CRediT contributions before submission.
 
 ## Abstract
 
-*Hyaloperonospora arabidopsidis* is an obligately biotrophic oomycete pathogen of *Arabidopsis thaliana* and a model for studying plant immunity. We generated more contiguous genome assemblies of isolates Cala2 and Noks1 using Oxford Nanopore reads and Illumina short-read polishing. The deposited assemblies span 72.29 and 72.08 Mb, respectively. Relative to the previous isolate-matched assemblies, N50 increased from 23.8 to 647.0 kb for Cala2 and from 19.3 to 746.9 kb for Noks1 (minimum sequence length 500 bp). All four assemblies contained 99 of 100 complete stramenopile BUSCO markers. These resources provide a less fragmented representation of the genomes for future comparative studies. [N50 and BUSCO values currently refer to local cleaned FASTAs; repeat assessment on deposited v2 before submission.]
+*Hyaloperonospora arabidopsidis* is an obligately biotrophic oomycete pathogen of *Arabidopsis thaliana* and a model for studying plant immunity. We generated more contiguous genome assemblies of isolates Cala2 and Noks1 using Oxford Nanopore reads and Illumina short-read polishing. The deposited assemblies span 72.29 and 72.08 Mb, respectively. Relative to the previous isolate-matched assemblies, N50 increased from 23.8 to 647.0 kb for Cala2 and from 19.3 to 746.9 kb for Noks1 (minimum sequence length 500 bp). All four assemblies contained 99 of 100 complete stramenopile BUSCO markers. These resources provide a less fragmented representation of the genomes for future comparative studies. 
 
 ## Data summary
 
@@ -34,20 +34,20 @@ The cleaning command records show exclusion of listed sequences from the polishe
 
 ## Results and discussion
 
-The deposited Cala2 and Noks1 assemblies contain 346 and 343 sequence records and span 72,287,688 and 72,075,420 bp, respectively. The following contiguity and BUSCO comparison refers to the local cleaned FASTAs pending reassessment of the deposited versions. At a minimum length of 500 bp, the counts are 346 and 338. N50 increased 27.16-fold and 38.64-fold relative to their respective earlier assemblies. All four assemblies contain 99 complete BUSCO markers. Cala2 changed from 99 single-copy markers to 98 single-copy and one duplicated marker; Noks1 retained 98 single-copy and one duplicated marker. No fragmented markers were detected in these four assemblies. These results demonstrate improved contiguity without a change in total conserved marker recovery. They do not independently establish base accuracy, chromosome completeness or haplotype resolution.
+The deposited Cala2 and Noks1 assemblies contain 346 and 343 sequence records and span 72,287,688 and 72,075,420 bp, respectively. Contiguity was calculated directly from deposited FASTA at a 500 bp cutoff; BUSCO 6.0.0 was repeated on deposited genomes using stramenopiles_odb10 and Miniprot 0.18-r281. At a minimum length of 500 bp, the counts are 346 and 338. N50 increased 27.16-fold and 38.64-fold relative to their respective earlier assemblies. All four assemblies contain 99 complete BUSCO markers. Cala2 changed from 99 single-copy markers to 98 single-copy and one duplicated marker; Noks1 retained 98 single-copy and one duplicated marker. No fragmented markers were detected in these four assemblies. These results demonstrate improved contiguity without a change in total conserved marker recovery. They do not independently establish base accuracy, chromosome completeness or haplotype resolution. Of the 99 complete BUSCO markers, 25 (Cala2) and 24 (Noks1) contain internal stop codons in Miniprot predictions; these require further investigation and should not be treated as verified intact genes.
 
 | Isolate/version | Total bp | All records | Records >=500 bp | N50 >=500 bp | BUSCO C/S/D/F/M (n=100) |
 |---|---:|---:|---:|---:|---|
 | Cala2 v1 | 70,257,463 | 9,283 | 9,278 | 23,816 | 99/99/0/0/1 |
-| Cala2 cleaned | 72,288,042 | 346 | 346 | 646,952 | 99/98/1/0/1 |
+| Cala2 v2 | 72,287,688 | 346 | 346 | 646,928 | 99/98/1/0/1 |
 | Noks1 v1 | 74,456,230 | 12,086 | 12,086 | 19,328 | 99/98/1/0/1 |
-| Noks1 cleaned | 72,075,754 | 343 | 338 | 746,920 | 99/98/1/0/1 |
+| Noks1 v2 | 72,075,420 | 343 | 338 | 746,920 | 99/98/1/0/1 |
 
-Source: [archived assembly metrics](assembly_metrics.tsv). C complete; S single-copy; D duplicated; F fragmented; M missing. GenBank v2 differs from the cleaned sequences solely by the verified terminal adaptor trims; the deposited lengths are given above.
+Source: [archived baseline metrics](assembly_metrics.tsv) and [deposited v2 metrics](deposited_v2_metrics.tsv). C complete; S single-copy; D duplicated; F fragmented; M missing. GenBank v2 differs from the cleaned sequences solely by the verified terminal adaptor trims; the deposited lengths are given above.
 
 ## Limitations and scope
 
-These are draft assemblies rather than demonstrated chromosome-level assemblies. Differences in total assembly length may reflect representation of repeats, haplotypes, or excluded sequences; the causes are not established. Annotation transfer should be described separately once its exact inputs, outputs and validation are documented. The planned methods paragraph will describe mapping of Emoy2 gene models using Liftoff (Shumate and Salzberg, 2021), not de novo gene prediction. Historical heterozygosity and associated bacteria are optional extensions, not prerequisites for the core assembly resource. No quantitative bacterial or heterozygosity claims are included pending resolution of the issues in the handover.
+These are draft assemblies rather than demonstrated chromosome-level assemblies. Differences in total assembly length may reflect representation of repeats, haplotypes, or excluded sequences; the causes are not established. Annotation transfer should be described separately once its exact inputs, outputs and validation are documented. Local Liftoff transfer from Ensembl Protists release 63 Emoy2 using -copies yielded 14,041 and 14,100 gene features. Subsequent curated BRAKER4 submission packages exist, but final annotation release and validation remain unresolved. See [annotation evidence](annotation_evidence.md). Historical heterozygosity and associated bacteria are optional extensions, not prerequisites for the core assembly resource. No quantitative bacterial or heterozygosity claims are included pending resolution of the issues in the handover.
 
 ## Declarations
 
