@@ -20,3 +20,7 @@ Both isolates have BRAKER4 GFF3 files, RepeatMasker outputs, curated annotation 
 4. Keep annotation methods and gene counts provisional until provenance is established. A co-author review draft can circulate with a clearly flagged annotation query.
 
 No annotation file contents or validation outcomes have yet been checked in this step. QUAST and BUSCO were reported run locally, but their outputs have not yet been supplied.
+
+## Recovered results, 14 December
+
+Local Liftoff products contain 14,041 Cala2 and 14,100 Noks1 gene and mRNA features; CDS segments number 27,453 and 27,554. Commands use Ensembl Protists release 63 Emoy2 GFF3 and soft-masked reference FASTA, deposited v2 targets, 16 threads and -copies (no -polish in recovered commands), followed by gffread and locus tag assignment. The final-feedback archive dated 2026-06-30 contains BRAKER4 curated GFF3, SQN, VAL, DR and feature tables for Cala2 AC4PPZ and Noks1 AC4FQO. Actual validation outcomes, BRAKER4 commands and submission/release status remain unknown. NCBI Datasets package requested with gff3 and protein contained neither. Do not describe these annotations as released.
