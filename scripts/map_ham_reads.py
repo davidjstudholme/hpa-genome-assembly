@@ -148,7 +148,7 @@ def passes(aln, min_identity, min_fraction, min_mapq):
             and aln.query_alignment_length/aln.query_length >= min_fraction)
 
 
-def run_mapping(row, ref, info, digest, work, threads, force):
+def run_mapping(row, ref, info, digest, work, threads, force, versions):
     import numpy as np
     import pysam
 
@@ -187,10 +187,13 @@ def run_mapping(row, ref, info, digest, work, threads, force):
     min_fraction, min_mapq = 0.8, 20
     preset = "sr" if paired else "map-ont"
     cmd = ["minimap2", "-ax", preset, "-t", str(threads), str(ref), *map(str, paths)]
-    provenance = dict(run=run, command=cmd, reference_sha256=digest, min_identity=min_identity,
+    def input_record(p):
+        with p.open('rb') as f:
+            sha256 = hashlib.file_digest(f, 'sha256').hexdigest()
+        return dict(path=str(p), bytes=p.stat().st_size, mtime_ns=p.stat().st_mtime_ns, sha256=sha256)
+    provenance = dict(run=run, command=cmd, reference_sha256=digest, versions=versions, min_identity=min_identity,
                       min_aligned_query_fraction=min_fraction, min_mapq=min_mapq,
-                      inputs=[dict(path=str(p), bytes=p.stat().st_size,
-                                   mtime_ns=p.stat().st_mtime_ns) for p in paths])
+                      inputs=[input_record(p) for p in paths])
     (out/"provenance.json").write_text(json.dumps(provenance, indent=2)+"\n")
     (out/"command.txt").write_text(shlex.join(cmd)+"\n")
     raw, accepted, aligned, read_bases = Counter(), Counter(), Counter(), Counter()
@@ -304,8 +307,11 @@ def main():
                 "seqkit": subprocess.check_output(["seqkit", "version"], text=True).strip(),
                 "pysam": pysam.__version__, "numpy": np.__version__}
     (work/"versions.json").write_text(json.dumps(versions, indent=2)+"\n")
+    # Avoid publishing a stale combined table if a selected run later fails.
+    for name in ('mag_metrics.tsv', 'run_qc.tsv'):
+        (work/name).unlink(missing_ok=True)
     for r in selected:
-        run_mapping(r, ref, info, digest, work, args.threads, args.force)
+        run_mapping(r, ref, info, digest, work, args.threads, args.force, versions)
     complete = []
     qc = []
     for run in canonical:
