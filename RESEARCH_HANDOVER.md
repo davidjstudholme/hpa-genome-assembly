@@ -133,3 +133,17 @@ BRAKER4 work was not submitted to NCBI and is excluded from the manuscript. Desc
 The previously unreported Hpa-609 comparisons have now been resolved by David's local skani dist run using the existing GenBank packages and seven Acidovorax comparator genomes from PRJNA1011284 (selected by catalogue organism name; five WCS2018Noco2 isolates and two WCS2018Cala2 isolates). Command: `skani dist --rl ham_workdir/acidovorax_refs.list --ql ham_workdir/hpa609.list --slow -s 70 --min-af 5 -t 8 -o ham_workdir/acidovorax_ani_sensitive.tsv`. Hpa-609 (GCA_056989755.1) returned ANI 82.19–82.36%, aligned fraction of references 33.56–34.26%, and aligned fraction of Hpa-609 23.99–24.37%; all seven values archived in [sensitive ANI results](docs/ham_acidovorax_ani_sensitive.tsv). Results are separately archived from the default-parameter comparison. The low ANI and limited alignment strongly support a divergent lineage, not the same species as the cultured comparator genomes. Do not attribute the prior missing result to a particular skani filter without testing. The sensitive-mode ANI is estimated over aligned regions, not whole-genome identity. Hpa-609 affiliation to ASV a4065 is unresolved; next compare all full-length 16S rRNA copies and the exact published ASV sequence (or the matching amplicon region, explicitly distinguishing these approaches). Consider taxonomic placement against type/reference genomes and independent alignment if warranted. Update manuscript Methods, Results and ANI/AF figure with clearly marked sensitive-mode results at next revision; preserve circulated v6.
 
 Manuscript status: David circulated private v6 to Tsz Yau Wong and Mahmut Tör on 14 December; awaiting their replies. Final manuscript should state that Tsz Yau completed work as an undergraduate project under David's supervision, revisit funding acknowledgements, and allow David to insert Zotero citations manually. This new comparison is for the next revision, not a replacement of the circulated draft.
+
+## 16S comparison ready to run — 15 December 2026
+
+New script `scripts/compare_acidovorax_16s.py` uses the eight cached GenBank assemblies listed in the sensitive ANI table and catalogue. Run from repository root:
+
+```bash
+conda create -n hpa-rrna -c conda-forge -c bioconda python=3.11 barrnap=0.9 blast
+conda activate hpa-rrna
+python scripts/compare_acidovorax_16s.py --threads 8
+cat ham_workdir/acidovorax_16s/16s_copies.tsv
+cat ham_workdir/acidovorax_16s/hpa609_vs_refs.tsv
+```
+
+Outputs include per-assembly GFF and logs, predicted copy counts, copy coordinates/lengths, version record, FASTAs, and best local BLAST alignment per reported copy pair with identity and both coverage values. Syntax and reverse-strand extraction smoke-tested; not yet executed on the real genomes. Treat fragmented 16S hits and missing copies cautiously. The published exact ASV sequence has not yet been identified; once verified, pass `--asv PATH_TO_FASTA` to compare it against all predicted copies. An exact amplicon match is not equivalent to genome-wide species identity. Do not infer ASV identity solely from full-length 16S comparisons. No changes to circulated v6.
