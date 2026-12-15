@@ -170,6 +170,7 @@ def run_mapping(row, ref, info, digest, work, threads, force, versions):
     # Delete only prior summary on explicitly authorised re-run; failed runs must not look complete.
     if result.exists():
         result.unlink()
+    print(f"{run}: counting raw FASTQ reads and bases", flush=True)
     with (out/"input_stats.tsv").open("w") as f:
         subprocess.run(["seqkit", "stats", "-T", "-j", str(threads), *map(str, paths)],
                        stdout=f, check=True)
@@ -187,7 +188,9 @@ def run_mapping(row, ref, info, digest, work, threads, force, versions):
     min_fraction, min_mapq = 0.8, 20
     preset = "sr" if paired else "map-ont"
     cmd = ["minimap2", "-ax", preset, "-t", str(threads), str(ref), *map(str, paths)]
+    print(f"{run}: FASTQ totals {total:,} reads, {bases:,} bases", flush=True)
     def input_record(p):
+        print(f"{run}: calculating SHA256 of {p.name}", flush=True)
         with p.open('rb') as f:
             sha256 = hashlib.file_digest(f, 'sha256').hexdigest()
         return dict(path=str(p), bytes=p.stat().st_size, mtime_ns=p.stat().st_mtime_ns, sha256=sha256)
@@ -201,6 +204,7 @@ def run_mapping(row, ref, info, digest, work, threads, force, versions):
     # Difference arrays on MAG contigs only; add one for each aligned reference base.
     depth = {name: np.zeros(length+1, dtype=np.int32)
              for name,(acc,length) in info.items() if acc in MAG}
+    print(f"{run}: starting minimap2; log: {out / 'minimap2.log'}", flush=True)
     with (out/"minimap2.log").open("w") as log:
         proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=log)
         try:
@@ -211,6 +215,8 @@ def run_mapping(row, ref, info, digest, work, threads, force, versions):
                     if not aln.query_length:
                         raise ValueError(f"{run}: primary record lacks sequence: {aln.query_name}")
                     n_reads += 1
+                    if n_reads % 5_000_000 == 0:
+                        print(f"{run}: processed {n_reads:,}/{total:,} primary reads ({100*n_reads/total:.1f}%)", flush=True)
                     n_bases += aln.query_length
                     if aln.is_unmapped:
                         unmapped += 1
@@ -237,6 +243,7 @@ def run_mapping(row, ref, info, digest, work, threads, force, versions):
     if n_reads != total or n_bases != bases or sum(raw.values())+unmapped != total:
         raise ValueError(f"{run}: FASTQ/SAM denominator mismatch: "
                          f"FASTQ {total}/{bases}; SAM {n_reads}/{n_bases}")
+    print(f"{run}: mapping completed; summarising genome breadth and depth", flush=True)
     covered1, covered5, covered10, sum_depth = Counter(), Counter(), Counter(), Counter()
     for name, delta in depth.items():
         acc, length = info[name]
