@@ -1,0 +1,53 @@
+# MAG read recruitment: reproducible reassessment
+
+Requested by David, 15 December 2026, for the next manuscript revision. This is a new analysis, not a claim that the student's unpublished mapping used identical software, reference panel or filters. Keep the student report/private draft out of Git.
+
+## Scope
+
+Use all seven SRA runs from [runs.tsv](runs.tsv), independently (five Illumina paired-end runs and two ONT single-end runs, including SRR33638550 which was not in the student report table). Keep original sample/isolate identifiers and do not pool runs or infer time effects. Use **raw, untrimmed** public read files as the denominator; do not silently substitute the historical Trim Galore or Filtlong filtered files.
+
+The competitive reference consists of six non-redundant GenBank MAGs GCA_052173275.1, GCA_056989695.1, GCA_056989735.1, GCA_056989755.1, GCA_056989775.1, GCA_056989795.1, plus both deposited Hpa assemblies GCA_001414265.2 and GCA_001414525.2 as decoys. Hpa-800 is exactly the second chromosome of Hpa-799 and is deliberately excluded. The decoy panel is not an exhaustive environmental/host reference panel. The closely related Methylophilus genomes are evaluated competitively; ambiguous reads may be lost after filtering, not counted twice.
+
+## Step 1: inventory raw inputs
+
+From repository root after pulling:
+
+```bash
+python3 scripts/map_ham_reads.py --inventory
+cat ham_workdir/mapping/read_manifest.tsv
+```
+
+Inventory requires only Python. It searches the project root, ham_workdir/reads, and optional `--reads-dir /path/to/reads` (repeatable) for accession-based FASTQ filenames with or without historic isolate prefixes. It does not select filtered or trimmed files, download data, or guess between duplicate candidates. Review paths and confirm actual raw SRA provenance. If a manifest already exists, discovery writes read_manifest.discovery.tsv instead of replacing it. Edit the main TSV with explicit absolute input paths and status ready after confirming provenance; if ONT raw data are unavailable, retrieve the exact registered SRA run using SRA Toolkit/ENA and retain the retrieval command. Do not change metadata or delete existing reads. Keep large read files and mapping products in ignored ham_workdir rather than Git.
+
+## Step 2: install tools and pilot one run
+
+```bash
+conda create -n hpa-map -c conda-forge -c bioconda python=3.11 minimap2 pysam numpy seqkit
+conda activate hpa-map
+python scripts/map_ham_reads.py --threads 8 --run SRR33638434
+cat ham_workdir/mapping/run_qc.tsv
+cat ham_workdir/mapping/mag_metrics.tsv
+```
+
+Choose a verified ready Illumina run if that one is unavailable. Then test a ready ONT run (e.g. SRR34103947) with the same command and its accession. Run all seven after all input manifest rows are ready: `python scripts/map_ham_reads.py --threads 8`. Existing completed runs are skipped; explicitly use --force to rerun a run whose inputs or parameters have changed. Review results and provenance before reusing cached results.
+
+The script uses the prior ham_workdir/catalogue.tsv and downloaded exact GenBank FASTAs (deposit_check fallback for the Hpa assemblies); it validates all eight expected total assembly lengths, prefixes contig IDs, saves per-contig sequence hashes and a combined reference SHA256. It independently counts FASTQ reads/bases using SeqKit and requires exact agreement with primary SAM records (including unmapped) before writing results. Each paired end counts as one read, not one fragment; no read can be assigned to more than one genome in the primary results. Secondary and supplementary alignments are ignored, and split reads are assessed on their primary alignment only. The script stores versions, input file SHA256, paths, exact command, logs and reference manifest; SAM is streamed and not retained. Results are not yet available. Syntax, inventory/reference fixture and threshold tests passed; real-data mapper integration has not been run.
+
+## Mapping endpoints and interpretation
+
+- Mapper minimap2 paired-end short genomic preset sr for Illumina, map-ont for ONT.
+- Unfiltered primary MAG recruitment: percentage of all sequenced reads with a primary hit to that MAG, including ambiguous/low-quality hits. Report as descriptive comparison only; not directly equivalent to independent per-MAG mapping in the historical student report.
+- Conservative recruitment: MAPQ >=20 (exclude unavailable MAPQ 255), primary alignment covers >=80% of the query read, and estimated alignment identity >=95% for Illumina or >=85% for ONT, using 1 - NM/(M+I+D+=+X alignment columns). ONT threshold accounts for read-error differences; thresholds are operational rather than validated biological absence criteria. Inspect sensitivity if needed. No proper-pair requirement, PCR deduplication or per-base quality mask is imposed.
+- For accepted reads report aligned query bases / all sequenced bases, in addition to reads / all sequenced reads. Coverage breadth at >=1x, >=5x and >=10x, and mean depth calculated over **all** MAG positions including zeros; count aligned reference bases (not deletions), and overlapping paired reads separately. Each multi-contig MAG is combined over its full assembly length.
+- Inspect breadth together with mapped fraction, depth and coverage distribution. Sparse conserved-locus recruitment is not reliable evidence of whole-MAG presence. Avoid declaring absence from a zero result or assigning a fixed biological presence threshold before reviewing the data and possible detection limits. These are reference-specific DNA recruitment measures, not cell counts, species-level microbiome relative abundances or proof of viable bacteria.
+- Samples used to assemble each MAG may recruit preferentially; cross-culture mapping reflects sequence similarity and sequencing effort as well as relative representation. Comparisons of different sequencing technologies/libraries are descriptive, not formal biological replicates.
+
+## Outputs
+
+`ham_workdir/mapping/mag_metrics.tsv`: six rows per completed run; eventually 42 rows. `run_qc.tsv` verifies total counts and categories. Per-run provenance.json, input_stats.tsv, minimap2.log and command.txt retain evidence. Once the run completes, archive vetted portable result tables (without private local paths) in docs and generate a manuscript panel showing run-by-MAG breadth and aligned-base fraction separately; preserve student attribution and the circulated v6 until feedback.
+
+## Software reference leads
+
+- Li H. Minimap2. Bioinformatics 2018, doi:10.1093/bioinformatics/bty191.
+- SeqKit: confirm exact version and corresponding citation at manuscript revision.
+- pysam and NumPy: record exact versions in provenance.
