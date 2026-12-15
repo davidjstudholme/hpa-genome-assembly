@@ -14,7 +14,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FIELDS = ["run_accession", "secondary_study_accession", "sample_accession",
+FIELDS = ["run_accession", "study_accession", "secondary_study_accession", "sample_accession",
           "secondary_sample_accession", "library_layout", "instrument_platform",
           "instrument_model", "read_count", "base_count", "fastq_ftp", "fastq_md5",
           "fastq_bytes"]
@@ -58,9 +58,14 @@ def plan(row, record, reads):
         raise ValueError(f"{run}: unexpectedly reported library layout {record['library_layout']}")
     if record["instrument_platform"] not in ({"ILLUMINA"} if paired else {"OXFORD_NANOPORE"}):
         raise ValueError(f"{run}: unexpectedly reported platform {record['instrument_platform']}")
-    project = record["secondary_study_accession"]
-    if project and project != row["bioproject"]:
-        raise ValueError(f"{run}: unexpected ENA BioProject {project}")
+    # ENA study_accession is typically PRJNA; secondary_study_accession is SRP.
+    # Validate both accession namespaces against the expected project/study pair.
+    study_alias = {"PRJNA297499": "SRP072057", "PRJNA298674": "SRP072058"}
+    expected_project = row["bioproject"]
+    expected = {expected_project, study_alias[expected_project]}
+    observed = {record.get(k, "") for k in ("study_accession", "secondary_study_accession")} - {""}
+    if expected_project not in observed or not observed <= expected:
+        raise ValueError(f"{run}: unexpected ENA project/study identifiers {sorted(observed)}; expected {sorted(expected)}")
     urls, hashes, sizes = (record[k].split(";") if record[k] else []
                            for k in ("fastq_ftp", "fastq_md5", "fastq_bytes"))
     if not urls:
