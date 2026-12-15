@@ -1,65 +1,76 @@
 #!/usr/bin/env python3
-"""Publication figure: all reported nonredundant HAM comparisons plus Methylophilus."""
+"""Plot non-redundant skani results, marking sensitive-mode Acidovorax comparisons."""
 import csv
 from pathlib import Path
+
 import matplotlib.pyplot as plt
 from matplotlib.colors import Normalize
-from matplotlib.cm import ScalarMappable
 import numpy as np
 
 root = Path(__file__).resolve().parents[1]
-names = {
-"031843485":"WCS2018Noco2-15","031843505":"WCS2018Noco2-14",
-"036668155":"WCS2019Cala2-53","031843605":"WCS2018Cala2-20",
-"031843525":"WCS2018Noco2-27","031843685":"WCS2017Cala2-12",
-"031843625":"WCS2018Cala2-13","031843645":"WCS2018Cala2-21",
-"031843665":"WCS2017Noco2-62","031843565":"WCS2018Cala2-7",
-"031843585":"WCS2018Cala2-18","031843465":"WCS2018Noco2-28",
-"031843545":"WCS2018Noco2-18","031843765":"WCS2017Hpa-17"}
-with (root/"docs/ham_ani_genbank.tsv").open() as f:
-    records = list(csv.DictReader(f, delimiter="\t"))
-rows = []
-for x in records:
-    q=x["query_accession"]
-    if q=="GCA_056989815.1":
+def read(name):
+    with (root / "docs" / name).open() as f:
+        return list(csv.DictReader(f, delimiter="\t"))
+
+groups = [
+    ("Hpa-346", "Xanthomonas", "standard", []),
+    ("Hpa-799", "Sphingobium", "standard", []),
+    ("Hpa-523", "Methylophilus", "standard", []),
+    ("Hpa-609", "Acidovorax", "sensitive", []),
+]
+for r in read("ham_ani_genbank.tsv"):
+    q = r["query_accession"]
+    if q == "GCA_056989815.1":
         continue
-    label=names[x["reference_accession"].split("_")[1].split(".")[0]]
-    group="Xanthomonas" if q=="GCA_056989695.1" else "Sphingobium"
-    rows.append((group,label,float(x["ANI_pct"]),float(x["AF_ref_pct"]),float(x["AF_query_pct"])))
-rows.sort(key=lambda r:(r[0]!="Xanthomonas",r[1]))
-with (root/"docs/ham_within_project_ani.tsv").open() as f:
-    for x in csv.DictReader(f,delimiter="\t"):
-        if x["genome_1"]=="GCA_052173275.1":
-            rows.append(("Methylophilus","Hpa-508 (Noks1)",float(x["ANI_pct"]),float(x["AF_genome_2_pct"]),float(x["AF_genome_1_pct"])))
-assert len(rows)==15
-values=np.array([r[2:] for r in rows])
-fig,axes=plt.subplots(1,2,figsize=(7.3,6.8),gridspec_kw={"width_ratios":[1,2]},sharey=True)
-fig.subplots_adjust(left=.39,right=.96,bottom=.16,top=.87,wspace=.16)
-for ax,data,lim,cmap,labels,title in zip(axes,[values[:,:1],values[:,1:]],[(95,100),(80,100)],["Blues","Greens"],[["ANI"],["Comparator AF","Focal MAG AF"]],["A  Nucleotide identity","B  Aligned fraction"]):
-    im=ax.imshow(data,aspect="auto",cmap=cmap,norm=Normalize(*lim))
-    ax.set_xticks(range(len(labels)),labels,fontsize=9)
+    group = groups[0] if q == "GCA_056989695.1" else groups[1]
+    group[3].append((r["reference_accession"], float(r["ANI_pct"]),
+                     float(r["AF_ref_pct"]), float(r["AF_query_pct"])))
+for r in read("ham_within_project_ani.tsv"):
+    if r["genome_1"] == "GCA_052173275.1":
+        groups[2][3].append(("Hpa-508 (Noks1)", float(r["ANI_pct"]),
+                             float(r["AF_genome_2_pct"]), float(r["AF_genome_1_pct"])))
+for r in read("ham_acidovorax_ani_sensitive.tsv"):
+    groups[3][3].append((r["reference_accession"], float(r["ANI_pct"]),
+                        float(r["AF_ref_pct"]), float(r["AF_query_pct"])))
+assert [len(g[3]) for g in groups] == [13, 1, 1, 7]
+
+labels, values, headings = [], [], []
+for mag, taxon, mode, rows in groups:
+    headings.append((len(labels), f"{mag}  |  {taxon}" + ("  (sensitive mode)" if mode == "sensitive" else "")))
+    labels.append("")
+    values.append([np.nan] * 3)
+    for label, *v in sorted(rows):
+        labels.append(label)
+        values.append(v)
+
+data = np.array(values)
+fig, axs = plt.subplots(1, 2, figsize=(7.1, 8.0), sharey=True,
+                        gridspec_kw={"width_ratios": [1, 2]})
+fig.subplots_adjust(left=.39, right=.97, top=.91, bottom=.10, wspace=.12)
+for ax, v, lim, cmap, cols in zip(
+        axs, [data[:, :1], data[:, 1:]], [(75,100), (0,100)],
+        ["Blues","Greens"], [["ANI"],["Comparator AF","Focal MAG AF"]]):
+    im = ax.imshow(v, aspect="auto", cmap=cmap, norm=Normalize(*lim))
+    ax.set_xticks(range(len(cols)), cols, fontsize=10)
     ax.xaxis.tick_top()
     ax.tick_params(length=0)
-    ax.set_title(title,fontsize=10,pad=27,loc="left",fontweight="bold")
-    for i in range(len(rows)):
-        for j in range(data.shape[1]):
-            v=data[i,j]
-            ax.text(j,i,f"{v:.2f}",ha="center",va="center",fontsize=8,color="white" if im.norm(v)>.62 else "#16232b")
-    for y in [12.5,13.5]:
-        ax.axhline(y,color="white",lw=3)
-    for s in ax.spines.values():s.set_visible(False)
-    cb=fig.colorbar(im,ax=ax,orientation="horizontal",fraction=.045,pad=.055)
-    cb.set_label("%",fontsize=8)
+    for i in range(len(labels)):
+        for j in range(v.shape[1]):
+            if np.isfinite(v[i,j]):
+                ax.text(j,i,f"{v[i,j]:.2f}",ha="center",va="center",fontsize=9,
+                        color="white" if im.norm(v[i,j])>.62 else "#122431")
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    cb=fig.colorbar(im,ax=ax,orientation="horizontal",fraction=.032,pad=.035)
+    cb.set_label("%",fontsize=9)
     cb.ax.tick_params(labelsize=8)
-axes[0].set_yticks(range(len(rows)),[r[1] for r in rows],fontsize=8)
-axes[1].tick_params(labelleft=False)
-for y,label in [(6,"Hpa-346"),(13,"Hpa-799"),(14,"Hpa-523")]:
-    axes[0].text(-.10,y,label,transform=axes[0].get_yaxis_transform(),ha="right",va="center",fontsize=8,fontweight="bold",clip_on=False)
-# Group labels in the outer margin instead of obscuring comparator names.
-for t in axes[0].texts:
-    if t.get_text().startswith("Hpa-"): t.set_x(-1.30)
-fig.text(.02,.025,"Reported non-redundant comparisons only; skani 0.4.0, estimated ANI.\nHpa-800 excluded as an exact duplicate of Hpa-799 chromosome 2.",fontsize=8)
+axs[0].set_yticks(range(len(labels)),labels,fontsize=9)
+axs[1].tick_params(labelleft=False)
+for y, heading in headings:
+    axs[0].text(-1.18,y,heading,transform=axs[0].get_yaxis_transform(),
+                ha="left",va="center",fontsize=9.2,fontweight="bold",clip_on=False)
+fig.text(.02,.015,"Standard and sensitive-mode results are distinguished above. Unreported pairs are omitted.\nHpa-800 is excluded because it duplicates Hpa-799 chromosome 2.",fontsize=8)
 out=root/"figures"
 out.mkdir(exist_ok=True)
-fig.savefig(out/"ham_ani.png",dpi=300,bbox_inches="tight")
-fig.savefig(out/"ham_ani.svg",bbox_inches="tight")
+fig.savefig(out/"ham_ani.png",dpi=300)
+fig.savefig(out/"ham_ani.svg")
