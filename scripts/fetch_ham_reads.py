@@ -3,7 +3,7 @@
 
 By default only retrieves metadata and reports available files/sizes.
 --download SRR... retrieves chosen run(s); --all retrieves all.
-No unverified download is marked ready. Uses curl (HTTPS), not SRA Toolkit.
+No unverified download is marked ready. Uses curl (HTTPS by default; HTTP/FTP explicitly selectable), not SRA Toolkit.
 """
 import argparse
 import csv
@@ -51,7 +51,7 @@ def report(run, path):
     return rows[0]
 
 
-def plan(row, record, reads):
+def plan(row, record, reads, transport='https'):
     run = row["run"]
     paired = row["technology"] == "Illumina"
     if record["library_layout"] != ("PAIRED" if paired else "SINGLE"):
@@ -90,7 +90,7 @@ def plan(row, record, reads):
                 raise ValueError(f"{run}: unexpected file name {name}")
             mate = "single"
             local = reads/f"{run}.fastq.gz"
-        out.append(dict(run=run, mate=mate, url="https://"+url, md5=md5.lower(),
+        out.append(dict(run=run, mate=mate, url=transport+"://"+url, md5=md5.lower(),
                         bytes=int(size), local_file=str(local)))
     if paired and {f["mate"] for f in out} != {"1", "2"}:
         raise ValueError(f"{run}: duplicate or missing mate")
@@ -130,6 +130,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--download", action="append", default=[], metavar="SRR")
     p.add_argument("--all", action="store_true")
+    p.add_argument("--transport", choices=["https", "http", "ftp"], default="https",
+                   help="ENA public FASTQ transport; metadata requests remain HTTPS")
     args = p.parse_args()
     work = ROOT/"ham_workdir"
     reads = work/"reads"
@@ -149,7 +151,7 @@ def main():
         try:
             record = report(run, metadata/f"{run}.tsv")
             reports.append(record)
-            files = plan(row, record, reads)
+            files = plan(row, record, reads, args.transport)
             allfiles.extend(files)
             print(f"{run}\t{record['instrument_model']}\t{sum(f['bytes'] for f in files)/1e9:.3f} GB",
                   flush=True)
