@@ -44,9 +44,9 @@ for mag, taxon, mode, rows in groups:
         values.append(v)
 
 data = np.array(values)
-fig, axs = plt.subplots(1, 2, figsize=(7.1, 8.0), sharey=True,
+fig, axs = plt.subplots(1, 2, figsize=(7.1, 7.0), sharey=True,
                         gridspec_kw={"width_ratios": [1, 2]})
-fig.subplots_adjust(left=.39, right=.97, top=.91, bottom=.10, wspace=.12)
+fig.subplots_adjust(left=.39, right=.97, top=.91, bottom=.12, wspace=.12)
 for ax, v, lim, cmap, cols in zip(
         axs, [data[:, :1], data[:, 1:]], [(75,100), (0,100)],
         ["Blues","Greens"], [["ANI"],["Comparator AF","Focal MAG AF"]]):
