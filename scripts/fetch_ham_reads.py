@@ -122,6 +122,7 @@ def download(item):
     # the actual partial file. curl's built-in retry is insufficient for
     # partial-file errors (exit 18), particularly across FTP connections.
     transient = {5, 6, 7, 18, 28, 52, 55, 56, 92}
+    no_progress = 0
     for attempt in range(1, 21):
         before = part.stat().st_size if part.exists() else 0
         if before > item["bytes"]:
@@ -140,6 +141,10 @@ def download(item):
             break
         if result.returncode and result.returncode not in transient:
             raise subprocess.CalledProcessError(result.returncode, result.args)
+        no_progress = no_progress + 1 if after == before else 0
+        if no_progress >= 3:
+            raise OSError(f"No new bytes in three consecutive attempts: {part} "
+                          f"({after}/{item['bytes']} bytes). Try another transport later.")
         if attempt == 20:
             raise OSError(f"Download still incomplete after 20 attempts: {part} "
                           f"({after}/{item['bytes']} bytes). Rerun to resume.")
