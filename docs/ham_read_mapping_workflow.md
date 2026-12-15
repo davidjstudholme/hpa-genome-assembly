@@ -1,5 +1,9 @@
 # MAG read recruitment: reproducible reassessment
 
+## Status — 15 December 2026
+
+**Deferred; not a submission prerequisite.** David requested completing the manuscript without MAG read recruitment. The SRR3254743 paired FASTQs verified and pilot started; no results yet supplied. Retain files, scripts and provenance. Let the active pilot finish if convenient, but do not initiate more downloads or mapping solely for this manuscript. Revisit only if the analysis completes and results pass QC, or as future work. Earlier commands below are retained for reproducibility, not current instructions.
+
 Requested by David, 15 December 2026, for the next manuscript revision. This is a new analysis, not a claim that the student's unpublished mapping used identical software, reference panel or filters. Keep the student report/private draft out of Git.
 
 ## Scope
