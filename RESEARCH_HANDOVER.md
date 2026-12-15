@@ -1,5 +1,11 @@
 # Cala2 and Noks1 manuscript handover
 
+## Current submission priority — 15 December 2026
+
+David explicitly deferred the seven-run MAG read-mapping reassessment because of download and mapping time. **The current manuscript must not depend on read recruitment.** Retain the six non-redundant MAG resources, CheckM2, ANI/reciprocal aligned fractions, MUMmer comparisons and completed Acidovorax 16S comparisons. Omit unverified historical mapping percentages, new mapping Methods/Results, mapping figure/table and conclusions about per-run presence, persistence or abundance. Genome recovery and genome similarity are sufficient for the Technical Resource; do not imply a quantitative longitudinal microbiome analysis. The short ASV comparison remains a separate optional refinement, not a reason to delay submission. Retain the scripts, verified SRR3254743 FASTQs and any pilot outputs for possible later use; the pilot may finish in the background. Do not launch more downloads or mapping runs for the current manuscript. If all results become available before submission, consider adding them only after QC and author agreement; otherwise the mapping is future work.
+
+Now prioritise the private v7 manuscript or its successor (v6 remains the circulated baseline): reconcile sequencing and assembly methods, corrected HiSeq 2000/NovaSeq X/PromethION metadata, sample provenance, MAG metadata and recovery methods; include completed sensitive Acidovorax ANI and full-length 16S results and update the ANI figure/caption; retain Liftoff only with appropriate limitations; resolve NCBI suppression/annotation status, funding, author contributions and undergraduate project attribution; remove obsolete duplicate bibliography while preserving Zotero fields, correct citations and retain template/page numbering and rights retention. Await coauthor input where evidence is missing. Do not upload private manuscripts to GitHub.
+
 ## Current resume point — co-author review underway (14 December 2026)
 
 **Use this section as the authoritative current status; it supersedes earlier dated plans and provisional manuscript versions below.**
