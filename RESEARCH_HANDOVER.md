@@ -187,3 +187,7 @@ HTTP fetched ~133 MB of SRR3254743 mate 1, then curl error 18 (partial file). FT
 ### Unresponsive FTP retries — 15 December 2026
 
 David reported retry at 7,372,673,024 of 8,352,125,130 bytes for first SRR3254743 mate, with connection timeout (curl 28) and no progress on next attempt initially. Current partial represents 88.27% of mate 1; keep it. Script now stops after three consecutive attempts without new bytes (commit 29e37de), retaining partial data; mocked fixture verified. Allow active transfer to complete if progressing; otherwise Ctrl-C, pull and retry explicitly via HTTP or FTP; do not start mapping until verified. If both paths remain unresponsive, use smaller SRR33638550 (3.917 GB total compressed) as alternate pilot, or switch to SRA Toolkit with disk-space check, exact accession/layout and separate provenance. No MAG mapping completed.
+
+### FTP pilot resumed successfully — 15 December 2026
+
+David reports the previously stalled SRR3254743 mate 1 completed after automatic resume and passed ENA MD5 f067c078f0028ca1c2d58f2c2a4f41eb. Mate 2 was 43% downloaded at ~11.4 MiB/s average when he reported progress. Both mates must verify before mapping is attempted; mapping is chained with &&. No completed mapping results yet. Let current job finish, then inspect ham_workdir/mapping/run_qc.tsv and mag_metrics.tsv. Do not restart active transfer or launch competing downloads unnecessarily.
