@@ -1,5 +1,11 @@
 # Submission roadmap — Access Microbiology
 
+## Current submission priority — 15 December 2026
+
+David explicitly deferred the seven-run MAG read-mapping reassessment because of download and mapping time. **The current manuscript must not depend on read recruitment.** Retain the six non-redundant MAG resources, CheckM2, ANI/reciprocal aligned fractions, MUMmer comparisons and completed Acidovorax 16S comparisons. Omit unverified historical mapping percentages, new mapping Methods/Results, mapping figure/table and conclusions about per-run presence, persistence or abundance. Genome recovery and genome similarity are sufficient for the Technical Resource; do not imply a quantitative longitudinal microbiome analysis. The short ASV comparison remains a separate optional refinement, not a reason to delay submission. Retain the scripts, verified SRR3254743 FASTQs and any pilot outputs for possible later use; the pilot may finish in the background. Do not launch more downloads or mapping runs for the current manuscript. If all results become available before submission, consider adding them only after QC and author agreement; otherwise the mapping is future work.
+
+Now prioritise the private v7 manuscript or its successor (v6 remains the circulated baseline): reconcile sequencing and assembly methods, corrected HiSeq 2000/NovaSeq X/PromethION metadata, sample provenance, MAG metadata and recovery methods; include completed sensitive Acidovorax ANI and full-length 16S results and update the ANI figure/caption; retain Liftoff only with appropriate limitations; resolve NCBI suppression/annotation status, funding, author contributions and undergraduate project attribution; remove obsolete duplicate bibliography while preserving Zotero fields, correct citations and retain template/page numbering and rights retention. Await coauthor input where evidence is missing. Do not upload private manuscripts to GitHub.
+
 ## Current resume point — co-author review underway (14 December 2026)
 
 **Use this section as the authoritative current status; it supersedes earlier dated plans and provisional manuscript versions below.**
@@ -8,7 +14,7 @@ David emailed the same private Word manuscript, `Hpa_Access_Microbiology_coautho
 
 ### On resumption
 
-1. Obtain both co-authors' comments and the actual circulated v6 Word file (retrieve from file history if available). Revise from v6, not from older versions or the public working text. Keep official template, automatic section/page numbering, tables, figure and confirmed byline.
+1. Obtain both co-authors' comments and the actual circulated v6 Word file (retrieve from file history if available). Revise from private v7 or its successor, not v6 or the public working text. Keep official template, automatic section/page numbering, tables, figure and confirmed byline.
 2. Explicitly state in the final manuscript that Tsz Yau Wong undertook her work as an undergraduate student research project under David J. Studholme's supervision. Suggested acknowledgement/contribution wording: “Tsz Yau Wong undertook the bacterial genome investigations as part of an undergraduate research project under the supervision of David J. Studholme.” Refine description of her specific analyses with her feedback; do not invent CRediT roles.
 3. Incorporate Mahmut's biological material, propagation, spore collection and DNA extraction details, and Tsz Yau's bacterial assembly/read-mapping methodology and interpretation. Confirm affiliations, contributions and declarations with the authors.
 4. Funding statement is provisional and expected to need revision. Confirm which project grants actually supported this work, including user-supplied BB/T010916/1 and candidate BB/V014609/1, and instrument-specific sequencing facility awards. Preserve the University of Exeter Rights Retention statement verbatim in acknowledgements and cover letter, CC BY 4.0, and Data Summary. Do not treat the candidate grant as confirmed.
