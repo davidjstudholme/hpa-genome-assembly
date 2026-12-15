@@ -11,6 +11,7 @@ import hashlib
 import re
 import shutil
 import subprocess
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -117,9 +118,35 @@ def download(item):
         raise ValueError(f"Partial download exceeds expected size: {part}")
     if remaining > shutil.disk_usage(path.parent).free:
         raise OSError(f"Insufficient free space for {path.name}")
-    if remaining:
-        subprocess.run(["curl", "-fL", "--retry", "3", "--connect-timeout", "30",
-                        "-C", "-", "-o", str(part), item["url"]], check=True)
+    # Restart curl on each interruption so -C - recalculates the offset from
+    # the actual partial file. curl's built-in retry is insufficient for
+    # partial-file errors (exit 18), particularly across FTP connections.
+    transient = {5, 6, 7, 18, 28, 52, 55, 56, 92}
+    for attempt in range(1, 21):
+        before = part.stat().st_size if part.exists() else 0
+        if before > item["bytes"]:
+            raise ValueError(f"Partial download exceeds expected size: {part}")
+        if before == item["bytes"]:
+            break
+        if item["bytes"] - before > shutil.disk_usage(path.parent).free:
+            raise OSError(f"Insufficient free space for {path.name}")
+        result = subprocess.run(["curl", "-fL", "--connect-timeout", "30",
+                                 "--speed-time", "120", "--speed-limit", "1024",
+                                 "-C", "-", "-o", str(part), item["url"]])
+        after = part.stat().st_size if part.exists() else 0
+        if after > item["bytes"] or after < before:
+            raise ValueError(f"Unexpected partial file size after transfer: {part}")
+        if after == item["bytes"]:
+            break
+        if result.returncode and result.returncode not in transient:
+            raise subprocess.CalledProcessError(result.returncode, result.args)
+        if attempt == 20:
+            raise OSError(f"Download still incomplete after 20 attempts: {part} "
+                          f"({after}/{item['bytes']} bytes). Rerun to resume.")
+        print(f"{path.name}: transfer interrupted (curl {result.returncode}); "
+              f"retained {after}/{item['bytes']} bytes; resuming ({attempt+1}/20)",
+              flush=True)
+        time.sleep(min(30, 2*attempt))
     if not verified(part, item):
         raise ValueError(f"Download size/MD5 mismatch; not promoting {part}")
     part.replace(path)
