@@ -182,3 +182,7 @@ David reported retry at 7,372,673,024 of 8,352,125,130 bytes for first SRR325474
 ### FTP pilot resumed successfully — 15 December 2026
 
 David reports the previously stalled SRR3254743 mate 1 completed after automatic resume and passed ENA MD5 f067c078f0028ca1c2d58f2c2a4f41eb. Mate 2 was 43% downloaded at ~11.4 MiB/s average when he reported progress. Both mates must verify before mapping is attempted; mapping is chained with &&. No completed mapping results yet. Let current job finish, then inspect ham_workdir/mapping/run_qc.tsv and mag_metrics.tsv. Do not restart active transfer or launch competing downloads unnecessarily.
+
+### First pilot FASTQs both verified; mapping started — 15 December 2026
+
+David reports ENA FTP completed SRR3254743 mate 2 and verified MD5 0ee2b04febb9deb0c6c856758f4da22c; mate 1 had already verified. Subsequent transient HTTP 504/500 during ENA metadata requests did not prevent manifest creation or pilot mapper startup. SeqKit processed both FASTQs successfully. Script then hashes the input files and streams minimap2 alignment records, with stderr to ham_workdir/mapping/SRR3254743/minimap2.log; silent terminal is expected. Monitor `tail -f ham_workdir/mapping/SRR3254743/minimap2.log` in a separate terminal, inspect process CPU activity. Do not interrupt a running successful pilot solely for silence. Added stage and every-five-million-primary-read progress messages for future runs (fd24ca4, syntax checked, metrics unchanged). Pull only after current job finishes. No mapping result yet supplied.
