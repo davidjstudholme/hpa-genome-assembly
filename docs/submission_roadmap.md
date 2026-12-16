@@ -1,5 +1,16 @@
 # Submission roadmap — Access Microbiology
 
+## Current resume point — 16 December 2026 (supersedes earlier instructions)
+
+The current private working manuscript is `Hpa_Access_Microbiology_v8.docx` (and PDF review copy), saved in David's ChatGPT Library; v6 remains the circulated coauthor baseline. Do not publish private drafts or student correspondence to GitHub. Version 8 retains the Access Microbiology template, byline, numbered pages (15), four tables and updated ANI/AF figure (22 comparisons; including seven sensitive Acidovorax comparisons). It retains all 37 Zotero field instructions from v7 unchanged (36 citations and bibliography), removes the duplicate manual bibliography, corrects HiSeq 2000 platform metadata, retains Liftoff with limitations, includes the six non-redundant MAGs, CheckM2, ANI/AF, MUMmer and full-length 16S evidence, includes the undergraduate-project supervision statement and rights retention, and removes unsupported historical persistence/occurrence claims. Read mapping is optional future work; do not wait for it, launch more downloads, or assert results not obtained. The exact short ASV comparison is also optional and has not been demonstrated.
+
+**Remaining before submission:**
+- Obtain and incorporate both coauthors' feedback, confirm contributions/affiliations, conflicts and detailed bacterial MAG recovery/circularisation methodology and sample provenance. Confirm which older sequencing inputs and newer Illumina runs were used for polishing (SRR33638550 is archived but use in final polishing not established).
+- Verify Hpa-523 BioSample accession (SAMN50031483 inferred from v7, not independently confirmed), NCBI status of the duplicate Hpa-800 suppression request and deposited annotation; retain only Liftoff unless repository status changes.
+- Confirm funding, particularly whether BB/V014609/1 supported this work, and equipment grant applicability to the relevant sequencing; retain confirmed BB/T010916/1 and rights retention wording in manuscript and covering letter.
+- David to correct Zotero citation 5 (currently wrong Albugo paper; intended Holub, Beynon & Crute 1994, DOI 10.1094/MPMI-7-0223), check BUSCO citation metadata, add citations for Barrnap and BLAST as appropriate, refresh bibliography in Word and check numbering. Confirm journal AI declaration wording, author declarations, data statement and covering letter.
+- Review v8 in Word; only mark submission-ready when these checks are resolved. No further large computational analysis required for the current scope.
+
 ## Current submission priority — 15 December 2026
 
 David explicitly deferred the seven-run MAG read-mapping reassessment because of download and mapping time. **The current manuscript must not depend on read recruitment.** Retain the six non-redundant MAG resources, CheckM2, ANI/reciprocal aligned fractions, MUMmer comparisons and completed Acidovorax 16S comparisons. Omit unverified historical mapping percentages, new mapping Methods/Results, mapping figure/table and conclusions about per-run presence, persistence or abundance. Genome recovery and genome similarity are sufficient for the Technical Resource; do not imply a quantitative longitudinal microbiome analysis. The short ASV comparison remains a separate optional refinement, not a reason to delay submission. Retain the scripts, verified SRR3254743 FASTQs and any pilot outputs for possible later use; the pilot may finish in the background. Do not launch more downloads or mapping runs for the current manuscript. If all results become available before submission, consider adding them only after QC and author agreement; otherwise the mapping is future work.
@@ -8,7 +19,7 @@ Now prioritise the private v7 manuscript or its successor (v6 remains the circul
 
 ## Current resume point — co-author review underway (14 December 2026)
 
-**Use this section as the authoritative current status; it supersedes earlier dated plans and provisional manuscript versions below.**
+**Historical checkpoint from 14 December; superseded by the current resume point above.**
 
 David emailed the same private Word manuscript, `Hpa_Access_Microbiology_coauthor_review_v6.docx`, separately to Tsz Yau Wong and Mahmut Tör on 14 December 2026. Await their responses. Version 6 is the fixed baseline for review (official Microbiology Society Other_research_template_2024.docx, 11 numbered pages, four tables and ANI/AF figure). It is available in the prior ChatGPT conversation/file history or from David; do not publish the private draft, student report or correspondence to this public repository. Confirmed byline: Tsz Yau Wong, Mahmut Tör, David J. Studholme (corresponding author). No new manuscript revision or computational analysis requested while awaiting replies.
 
