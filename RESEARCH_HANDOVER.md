@@ -8,6 +8,8 @@ Server checkpoint (16 December 2026): both SRR3254743 FASTQs verified existing; 
 
 Later on 16 December, David restarted only SRR3254743 under nohup in hpa-map (8 threads; PID 1349366 at launch), after pulling 52d15bf. Log: ham_workdir/mapping/SRR3254743_rerun.log. At launch, FASTQ counting was at 0/2 files; completion not yet confirmed. On resumption inspect the log and per-run/combined metrics if present (do not launch a duplicate job). Mapping remains optional and must not delay manuscript v9.
 
+Server update: SRR3254743 mapping reached 120,000,000/193,127,906 primary reads (62.1%); final metrics not yet supplied. David started sequential downloads of SRR34103947, SRR34108134 and SRR3254744 in a separate screen. Terminal output confirms full MD5 verification of SRR34108134 and both SRR3254744 mates, despite interrupted/resumed FTP transfers. SRR34103947 verification not included in the pasted excerpt; check the ENA manifest. Initial four-run historical HiSeq/PromethION panel is optional, with three NovaSeq X runs deferred. Confirm pilot QC before launching remaining mapping jobs sequentially.
+
 **Remaining before submission:**
 - Obtain and incorporate both coauthors' feedback, confirm contributions/affiliations, conflicts and detailed bacterial MAG recovery/circularisation methodology and sample provenance. Confirm which older sequencing inputs and newer Illumina runs were used for polishing (SRR33638550 is archived but use in final polishing not established).
 - Verify Hpa-523 BioSample accession (SAMN50031483 inferred from v7, not independently confirmed), NCBI status of the duplicate Hpa-800 suppression request and deposited annotation; retain only Liftoff unless repository status changes.
