@@ -49,9 +49,9 @@ fig, axs = plt.subplots(1, 2, figsize=(7.1, 7.0), sharey=True,
 fig.subplots_adjust(left=.39, right=.97, top=.91, bottom=.12, wspace=.12)
 for ax, v, lim, cmap, cols in zip(
         axs, [data[:, :1], data[:, 1:]], [(75,100), (0,100)],
-        ["Blues","Greens"], [["ANI"],["Comparator AF","Focal MAG AF"]]):
+        ["Blues","Greens"], [["Average nucleotide\nidentity (%)"],["Comparator genome\naligned (%)","Our MAG\naligned (%)"]]):
     im = ax.imshow(v, aspect="auto", cmap=cmap, norm=Normalize(*lim))
-    ax.set_xticks(range(len(cols)), cols, fontsize=10)
+    ax.set_xticks(range(len(cols)), cols, fontsize=9)
     ax.xaxis.tick_top()
     ax.tick_params(length=0)
     for i in range(len(labels)):
