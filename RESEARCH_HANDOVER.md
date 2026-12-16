@@ -6,6 +6,8 @@ The current private working manuscript is `Hpa_Access_Microbiology_v9.docx` (and
 
 Server checkpoint (16 December 2026): both SRR3254743 FASTQs verified existing; competitive reference, reference manifest and per-run input_stats.tsv exist. No matching mapping process was running and no per-run or combined mag_metrics.tsv/run_qc.tsv existed. Pilot is incomplete; exact failure point not known. Preserve inputs and any logs; inspect the per-run directory before optional future restart. This does not change deferred mapping scope.
 
+Later on 16 December, David restarted only SRR3254743 under nohup in hpa-map (8 threads; PID 1349366 at launch), after pulling 52d15bf. Log: ham_workdir/mapping/SRR3254743_rerun.log. At launch, FASTQ counting was at 0/2 files; completion not yet confirmed. On resumption inspect the log and per-run/combined metrics if present (do not launch a duplicate job). Mapping remains optional and must not delay manuscript v9.
+
 **Remaining before submission:**
 - Obtain and incorporate both coauthors' feedback, confirm contributions/affiliations, conflicts and detailed bacterial MAG recovery/circularisation methodology and sample provenance. Confirm which older sequencing inputs and newer Illumina runs were used for polishing (SRR33638550 is archived but use in final polishing not established).
 - Verify Hpa-523 BioSample accession (SAMN50031483 inferred from v7, not independently confirmed), NCBI status of the duplicate Hpa-800 suppression request and deposited annotation; retain only Liftoff unless repository status changes.
