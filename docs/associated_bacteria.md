@@ -1,5 +1,9 @@
 # Bacteria recovered alongside Hpa
 
+## GenBank confirmed removal of redundant Hpa-800 — 17 December 2026
+
+GenBank submission staff confirmed to David that WGS genome JBXRSE000000000 (Hpa-800; SUB15470974, PRJNA298674, SAMN50023514; associated assembly GCA_056989815.1 and chromosome CM168030.1) has been removed from GenBank and collaborator distribution at his request. GenBank stated it will no longer be in its BLAST databases, Entrez indexing or release distributions, but may remain retrievable by accession and in third-party databases. The response explicitly names the WGS accession; individual live Assembly, nucleotide and BioSample record statuses have not independently been verified. Hpa-799 (GCA_056989775.1; chromosome 2 CM168028.1) remains the intended retained two-chromosome genome. Exact sequence comparison previously established that CM168030.1 duplicated CM168028.1 (1,392,249 bp); the six non-redundant MAG analyses already excluded Hpa-800, so no recalculation is required. Keep historical comparison outputs and provenance; do not count the suppressed genome as a separate resource. Notify GenBank when any paper citing the sequence/accession is published, as requested. The submitted manuscript is unchanged; update wording at revision to reflect confirmed removal rather than a pending request, if necessary. This supersedes dated pending-status notes below. Source: author-reported GenBank correspondence; private correspondence not deposited here.
+
 [Assembly overview](../README.md) · [Cala2 bacterial records](../Cala2.07.bacterial_contigs/) · [Noks1 bacterial records](../Noks1.bacterial_contigs/)
 
 Five bacterial metagenome-assembled genomes (MAGs) in a companion project report represent four genera. **All four genera appear in Figure 1f of Goossens et al. (2023)** among bacteria enriched on Arabidopsis plants inoculated with Cala2 and Noco2. The project here concerns Cala2 and **Noks1**. Noco2 and Noks1 are distinct isolate names.
