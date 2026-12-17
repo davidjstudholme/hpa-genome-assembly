@@ -1,8 +1,8 @@
 # MAG read recruitment: reproducible reassessment
 
-## Status — 15 December 2026
+## Status — 17 December 2026
 
-**Deferred; not a submission prerequisite.** David requested completing the manuscript without MAG read recruitment. The SRR3254743 paired FASTQs verified and pilot started; no results yet supplied. Retain files, scripts and provenance. Let the active pilot finish if convenient, but do not initiate more downloads or mapping solely for this manuscript. Revisit only if the analysis completes and results pass QC, or as future work. Earlier commands below are retained for reproducibility, not current instructions.
+The manuscript has been submitted to Access Microbiology. David requests continuing the mapping analysis to prepare evidence in case reviewers request it. SRR3254743 completed successfully (archived pilot QC and metrics); the other three initial panel runs are manifest-ready but completion has not been confirmed. Check their status before restarting. Once the initial panel is complete, consider the remaining three NovaSeq X runs to cover all seven registered inputs. Do not change the submitted version without review and author direction. Earlier deferred-work instructions are superseded.
 
 Requested by David, 15 December 2026, for the next manuscript revision. This is a new analysis, not a claim that the student's unpublished mapping used identical software, reference panel or filters. Keep the student report/private draft out of Git.
 
@@ -35,7 +35,7 @@ cat ham_workdir/mapping/mag_metrics.tsv
 
 Choose a verified ready Illumina run if that one is unavailable. Then test a ready ONT run (e.g. SRR34103947) with the same command and its accession. Run all seven after all input manifest rows are ready: `python scripts/map_ham_reads.py --threads 8`. Existing completed runs are skipped; explicitly use --force to rerun a run whose inputs or parameters have changed. Review results and provenance before reusing cached results.
 
-The script uses the prior ham_workdir/catalogue.tsv and downloaded exact GenBank FASTAs (deposit_check fallback for the Hpa assemblies); it validates all eight expected total assembly lengths, prefixes contig IDs, saves per-contig sequence hashes and a combined reference SHA256. It independently counts FASTQ reads/bases using SeqKit and requires exact agreement with primary SAM records (including unmapped) before writing results. Each paired end counts as one read, not one fragment; no read can be assigned to more than one genome in the primary results. Secondary and supplementary alignments are ignored, and split reads are assessed on their primary alignment only. The script stores versions, input file SHA256, paths, exact command, logs and reference manifest; SAM is streamed and not retained. Results are not yet available. Syntax, inventory/reference fixture and threshold tests passed; real-data mapper integration has not been run.
+The script uses the prior ham_workdir/catalogue.tsv and downloaded exact GenBank FASTAs (deposit_check fallback for the Hpa assemblies); it validates all eight expected total assembly lengths, prefixes contig IDs, saves per-contig sequence hashes and a combined reference SHA256. It independently counts FASTQ reads/bases using SeqKit and requires exact agreement with primary SAM records (including unmapped) before writing results. Each paired end counts as one read, not one fragment; no read can be assigned to more than one genome in the primary results. Secondary and supplementary alignments are ignored, and split reads are assessed on their primary alignment only. The script stores versions, input file SHA256, paths, exact command, logs and reference manifest; SAM is streamed and not retained. The first real-data pilot completed successfully with exact denominator checks; see the archived pilot QC and MAG metrics. ONT integration and remaining run results are not yet confirmed.
 
 ## Mapping endpoints and interpretation
 
