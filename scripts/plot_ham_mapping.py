@@ -14,9 +14,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = [
     ("SRR3254743", "Cala2", "HiSeq 2000"),
+    ("SRR3254744", "Noks1", "HiSeq 2000"),
     ("SRR34103947", "Cala2", "PromethION"),
     ("SRR33638434", "Cala2", "NovaSeq X"),
-    ("SRR3254744", "Noks1", "HiSeq 2000"),
     ("SRR34108134", "Noks1", "PromethION"),
     ("SRR33638550", "Noks1", "NovaSeq X"),
     ("SRR33638551", "Noks1", "NovaSeq X"),
@@ -44,45 +44,57 @@ def main():
 
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9,
                          "svg.fonttype": "none", "svg.hashsalt": "ham-mapping"})
-    fig, axs = plt.subplots(2, 1, figsize=(9.1, 7.1))
-    fig.subplots_adjust(left=.23, right=.86, top=.87, bottom=.07, hspace=.54)
-    for i, (ax, key, title, cmap, norm, fmt) in enumerate(zip(
-        axs, ["breadth_1x_pct", "mean_depth"],
+    # These cohorts follow the independent sampling/preparation history,
+    # not inferred dates from SRA release or instrument metadata.
+    historical = {"SRR3254743", "SRR3254744"}
+    groups = [
+        ("Historical samples", [r for r in runs if r[0] in historical]),
+        ("Recent samples", [r for r in runs if r[0] not in historical]),
+    ]
+    groups = [(label, group) for label, group in groups if group]
+    fig, axs = plt.subplots(
+        2, len(groups)+1, figsize=(10.2, 7.4), squeeze=False,
+        gridspec_kw={"width_ratios": [len(group) for _, group in groups]+[.24]},
+    )
+    fig.subplots_adjust(left=.22, right=.91, top=.80, bottom=.06, hspace=.82, wspace=.17)
+    for i, (key, title, cmap, norm, fmt) in enumerate(zip(
+        ["breadth_1x_pct", "mean_depth"],
         ["A    Genome covered at ≥1× (%)", "B    Mean sequencing depth (×)"],
         ["Blues", "YlOrBr"], [Normalize(0, 100), LogNorm(.001, 1000)], [".1f", ".3g"]
     )):
-        v = np.array([[float(data[m, r[0]][key]) for r in runs] for m, _ in MAGS])
-        if not np.isfinite(v).all() or (v < 0).any() or (i == 0 and (v > 100).any()):
-            raise ValueError("Invalid coverage or depth")
-        colors = plt.get_cmap(cmap).copy()
-        colors.set_bad("#ffffff")
-        colors.set_under(colors(0))
-        im = ax.imshow(np.ma.masked_equal(v, 0) if i else v, cmap=colors, norm=norm, aspect="auto")
-        ax.set_title(title, loc="left", fontweight="bold", pad=45, fontsize=11)
-        ax.set_xticks(range(len(runs)), [f"{p}\n{r}" for r, _, p in runs], fontsize=7)
-        ax.xaxis.tick_top()
-        ax.set_yticks(range(len(MAGS)), [f"{m}  " + r"$\it{" + g + "}$" for m, g in MAGS], fontsize=8)
-        ax.tick_params(length=0, pad=3)
-        for isolate in ("Cala2", "Noks1"):
-            indices = [j for j, r in enumerate(runs) if r[1] == isolate]
-            if indices:
-                ax.text(np.mean(indices), 1.19, isolate, transform=ax.get_xaxis_transform(),
-                        ha="center", va="bottom", fontweight="bold", fontsize=10)
-        for j in range(1, len(runs)):
-            boundary = runs[j][1] != runs[j-1][1]
-            ax.axvline(j-.5, c="#444444" if boundary else "white", lw=1.7 if boundary else .7)
-        for y in np.arange(.5, len(MAGS)-.5, 1):
-            ax.axhline(y, c="white", lw=.7)
-        for a in range(len(MAGS)):
-            for b in range(len(runs)):
-                val = v[a, b]
-                rgb = (1, 1, 1) if i and val == 0 else im.cmap(im.norm(val))[:3]
-                lum = .2126*rgb[0] + .7152*rgb[1] + .0722*rgb[2]
-                ax.text(b, a, format(val, fmt), ha="center", va="center", fontsize=8.5,
-                        color="white" if lum < .46 else "#161616")
-        for spine in ax.spines.values():
-            spine.set_visible(False)
-        cb = fig.colorbar(im, ax=ax, fraction=.045, pad=.025)
+        fig.text(axs[i, 0].get_position().x0, axs[i, 0].get_position().y1+.143,
+                 title, fontweight="bold", fontsize=11, va="bottom")
+        for j, (label, group) in enumerate(groups):
+            ax = axs[i, j]
+            v = np.array([[float(data[m, r[0]][key]) for r in group] for m, _ in MAGS])
+            if not np.isfinite(v).all() or (v < 0).any() or (i == 0 and (v > 100).any()):
+                raise ValueError("Invalid coverage or depth")
+            colors = plt.get_cmap(cmap).copy()
+            colors.set_bad("#ffffff")
+            colors.set_under(colors(0))
+            im = ax.imshow(np.ma.masked_equal(v, 0) if i else v, cmap=colors, norm=norm, aspect="auto")
+            ax.set_xticks(range(len(group)), [f"{iso}\n{platform}\n{r}" for r, iso, platform in group], fontsize=7)
+            ax.xaxis.tick_top()
+            ax.set_yticks(range(len(MAGS)), [f"{m}  " + r"$\it{" + g + "}$" for m, g in MAGS] if j == 0 else [""]*len(MAGS))
+            ax.tick_params(length=0, pad=3, labelsize=8, axis="y")
+            ax.tick_params(length=0, pad=3, axis="x")
+            ax.text(.5, 1.33, label, transform=ax.transAxes, ha="center", va="bottom",
+                    fontweight="bold", fontsize=10)
+            for k in range(1, len(group)):
+                boundary = group[k][1] != group[k-1][1]
+                ax.axvline(k-.5, c="#444444" if boundary else "white", lw=1.7 if boundary else .7)
+            for y in np.arange(.5, len(MAGS)-.5, 1):
+                ax.axhline(y, c="white", lw=.7)
+            for a in range(len(MAGS)):
+                for b in range(len(group)):
+                    val = v[a, b]
+                    rgb = (1, 1, 1) if i and val == 0 else im.cmap(im.norm(val))[:3]
+                    lum = .2126*rgb[0] + .7152*rgb[1] + .0722*rgb[2]
+                    ax.text(b, a, format(val, fmt), ha="center", va="center", fontsize=8.5,
+                            color="white" if lum < .46 else "#161616")
+            for spine in ax.spines.values():
+                spine.set_visible(False)
+        cb = fig.colorbar(im, cax=axs[i, -1])
         if i:
             cb.set_ticks([.001, .01, .1, 1, 10, 100, 1000])
             cb.ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
