@@ -1,5 +1,9 @@
 # Cala2 and Noks1 manuscript handover
 
+## Seven-run analysis publicly documented — 18 December 2026
+
+David explicitly approved public documentation of this additional analysis irrespective of reviewer requests. The [standalone results report](docs/ham_mapping_results.md), [coverage/depth figure](figures/ham_mapping_seven_runs.svg), exact result tables and updated plotting script are now public; `python scripts/plot_ham_mapping.py` regenerates the figure without FASTQs. The script was tested on seven- and four-run inputs. This supersedes earlier restrictions on public mapping figures, but not the restriction on posting manuscript drafts or private revision wording. The submitted manuscript remains unchanged; no new server jobs required.
+
 ## Private revision material prepared — 18 December 2026
 
 A seven-run two-panel mapping figure (breadth at ≥1× and mean depth), in PNG and editable SVG, and a separate draft Methods/Results/figure legend note were generated from the exact archived seven-run metrics. These were saved privately in David's ChatGPT saved files, not committed to this repository. Filenames: Hpa_MAG_mapping_seven_runs.png, Hpa_MAG_mapping_seven_runs.svg, Hpa_MAG_mapping_revision_note.md. Check actual runtime versions against retained provenance before manuscript revision and add citations via Zotero. The submitted manuscript has not changed. Next: await reviewer comments; no further routine server work required.
