@@ -1,5 +1,9 @@
 # Submission roadmap — Access Microbiology
 
+## Seven-run mapping results received — 18 December 2026
+
+Author-reported completed panel: 7 SRA runs, 42 unique MAG/run pairs, 740,486,791 reads and 171,607,346,721 bases in total; 26,579,963 accepted MAG reads. Per-MAG primary/accepted counts reconcile with run QC and the reported reference SHA256 is identical across all rows. The pasted terminal export has some merged columns; do not reconstruct exact values from it. Copy the original server-generated `ham_workdir/mapping/run_qc.tsv` and `ham_workdir/mapping/mag_metrics.tsv` into `docs/ham_mapping_seven_run_qc.tsv` and `docs/ham_mapping_seven_run_mag_metrics.tsv`, respectively; check 7 QC rows, 42 metric rows, all columns, counts and reference hash before committing. Retain `ham_workdir/mapping` (including competitive reference, exact logs, per-run metrics and provenance) and `ham_workdir/ena_metadata`, preferably with an independently backed-up checksummed tar archive. Only then remove the 12 explicitly identified verified ENA FASTQ copies in `ham_workdir/reads` after checking no job is running. Server inventory reported about 126 GiB in reads and 169 MiB in mapping. Regenerate the optional private revision figure using the complete original TSV; do not publish manuscript or revision text in the repository. Submitted manuscript remains unchanged. Cleanup and final source-table archiving are pending.
+
 ## Manuscript privacy — 18 December 2026
 
 The author requested that manuscript drafts not be publicly visible during peer review. The repository's manuscript working-text file has been removed from the current default branch; keep manuscript copies offline/in private storage. Public repository content is intended for reproducibility only. Git history may still expose the deleted file; removal from the branch does not erase prior commits. Do not restore the draft or publish future revised manuscripts here without author approval.
