@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plot competitive MAG recruitment breadth and mean depth from archived TSVs."""
+"""Plot competitive MAG recruitment breadth, mean depth and depth per input Gb."""
 import argparse
 import csv
 from pathlib import Path
@@ -32,6 +32,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", type=Path, default=ROOT/"docs/ham_mapping_seven_run_mag_metrics.tsv")
     p.add_argument("--output", type=Path, default=ROOT/"figures/ham_mapping_seven_runs")
+    p.add_argument("--normalised-output", type=Path, help="Optional derived TSV; never overwrites input")
     args = p.parse_args()
     with args.input.open() as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
@@ -41,6 +42,28 @@ def main():
         raise ValueError("Unknown, incomplete or duplicate MAG/run pairs")
     if len({r["reference_sha256"] for r in rows}) != 1:
         raise ValueError("Mixed reference checksums")
+
+    # Use actual sequenced bases, not read counts or compressed FASTQ bytes.
+    for run, _, _ in runs:
+        bases = {int(data[m, run]["total_bases"]) for m, _ in MAGS}
+        if len(bases) != 1 or min(bases) <= 0:
+            raise ValueError(f"Inconsistent or nonpositive FASTQ base totals: {run}")
+        for m, _ in MAGS:
+            r = data[m, run]
+            r["mean_depth_per_input_gb"] = float(r["mean_depth"]) * 1e9 / int(r["total_bases"])
+    if args.normalised_output:
+        if args.normalised_output.resolve() == args.input.resolve():
+            raise ValueError("Derived TSV must not overwrite input")
+        args.normalised_output.parent.mkdir(parents=True, exist_ok=True)
+        fields = ["run", "isolate", "technology", "accession", "mag", "genome_bp",
+                  "total_bases", "mean_depth", "mean_depth_per_input_gb", "reference_sha256"]
+        with args.normalised_output.open("w") as f:
+            w = csv.DictWriter(f, fieldnames=fields, delimiter="\t", lineterminator="\n")
+            w.writeheader()
+            for row in rows:
+                out = {k: row[k] for k in fields}
+                out["mean_depth_per_input_gb"] = f'{row["mean_depth_per_input_gb"]:.9g}'
+                w.writerow(out)
 
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9,
                          "svg.fonttype": "none", "svg.hashsalt": "ham-mapping"})
@@ -53,16 +76,18 @@ def main():
     ]
     groups = [(label, group) for label, group in groups if group]
     fig, axs = plt.subplots(
-        2, len(groups)+1, figsize=(10.2, 7.4), squeeze=False,
+        3, len(groups)+1, figsize=(10.2, 10.9), squeeze=False,
         gridspec_kw={"width_ratios": [len(group) for _, group in groups]+[.24]},
     )
-    fig.subplots_adjust(left=.22, right=.91, top=.80, bottom=.06, hspace=.82, wspace=.17)
+    fig.subplots_adjust(left=.22, right=.91, top=.865, bottom=.045, hspace=.82, wspace=.17)
     for i, (key, title, cmap, norm, fmt) in enumerate(zip(
-        ["breadth_1x_pct", "mean_depth"],
-        ["A    Genome covered at ≥1× (%)", "B    Mean sequencing depth (×)"],
-        ["Blues", "YlOrBr"], [Normalize(0, 100), LogNorm(.001, 1000)], [".1f", ".3g"]
+        ["breadth_1x_pct", "mean_depth", "mean_depth_per_input_gb"],
+        ["A    Genome covered at ≥1× (%)", "B    Mean sequencing depth (×)",
+         "C    Mean depth per Gb of input sequence (×/Gb)"],
+        ["Blues", "YlOrBr", "Purples"],
+        [Normalize(0, 100), LogNorm(.001, 1000), LogNorm(.0001, 100)], [".1f", ".3g", ".3g"]
     )):
-        fig.text(axs[i, 0].get_position().x0, axs[i, 0].get_position().y1+.143,
+        fig.text(axs[i, 0].get_position().x0, axs[i, 0].get_position().y1+.096,
                  title, fontweight="bold", fontsize=11, va="bottom")
         for j, (label, group) in enumerate(groups):
             ax = axs[i, j]
@@ -96,7 +121,7 @@ def main():
                 spine.set_visible(False)
         cb = fig.colorbar(im, cax=axs[i, -1])
         if i:
-            cb.set_ticks([.001, .01, .1, 1, 10, 100, 1000])
+            cb.set_ticks([.001, .01, .1, 1, 10, 100, 1000] if i == 1 else [.0001, .001, .01, .1, 1, 10, 100])
             cb.ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
         cb.ax.tick_params(labelsize=8, length=2)
         cb.outline.set_visible(False)
