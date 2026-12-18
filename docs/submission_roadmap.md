@@ -1,5 +1,9 @@
 # Submission roadmap — Access Microbiology
 
+## Sequencing-effort normalisation — 18 December 2026
+
+At David's request the public heatmap now includes panel C (mean depth × 10^9 / raw input bases, ×/Gb) alongside the unmodified breadth and raw-depth panels, with historical and recent preparations separated. Derived values for all 42 MAG/run comparisons are archived in `docs/ham_mapping_seven_run_normalised_depth.tsv`; regenerate using `python scripts/plot_ham_mapping.py --normalised-output docs/ham_mapping_seven_run_normalised_depth.tsv`. Original metrics and QC unchanged. The plot script was tested on both seven- and four-run subsets. New report section explains contrasting raw and normalised recruitment, particularly Hpa-346 in Noks1 (0.877×/Gb historical; 8.72–10.15×/Gb recent). Normalisation does not correct platform, preparation or alignment bias and does not establish abundance or identical strains. Use this new public figure for possible revision; submitted manuscript unchanged; no new read mapping needed.
+
 ## Historical versus recent sample preparation — 18 December 2026
 
 David clarified that the HiSeq 2000 samples (SRR3254743 Cala2 and SRR3254744 Noks1) were prepared many years before the samples used for PromethION/NovaSeq X. The public mapping figure and plotting script now separate these preparation periods; the report explains the independent evidence of recurring bacterial DNA recruitment, especially Noks1 Hpa-346, Hpa-508 and Hpa-609. Do not equate recruitment with exact strain persistence, uninterrupted association, viability or quantitative abundance change; recent runs are not necessarily independent biological preparations. Use the revised public figure for any future manuscript revision, superseding the earlier privately saved layout. The submitted manuscript and all quantitative mapping results are unchanged.
