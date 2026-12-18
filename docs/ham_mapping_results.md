@@ -5,7 +5,8 @@
 ## Data and reproducibility
 
 - [Per-run quality control (7 rows)](ham_mapping_seven_run_qc.tsv)
-- [Per-MAG metrics (42 rows, full precision)](ham_mapping_seven_run_mag_metrics.tsv)
+- [Per-MAG metrics (42 rows, original precision)](ham_mapping_seven_run_mag_metrics.tsv)
+- [Derived mean depth per input Gb (42 rows)](ham_mapping_seven_run_normalised_depth.tsv)
 - [Platform metadata](ham_run_platforms.tsv)
 - [Read retrieval and mapping workflow](ham_read_mapping_workflow.md)
 - [ENA retrieval script](../scripts/fetch_ham_reads.py), [mapping script](../scripts/map_ham_reads.py), [plotting script](../scripts/plot_ham_mapping.py)
@@ -48,19 +49,30 @@ The two HiSeq 2000 libraries derive from historical samples prepared many years 
 
 Checks: 7 QC rows and 42 unique MAG/run pairs; read counts agree between per-run and MAG tables; primary/accepted counts reconcile; depth and breadth ranges and filter settings checked; identical reference hash in every row.
 
-## Genome coverage and depth
+## Genome coverage, depth and normalised depth
 
-![Seven-run heatmaps of genome coverage breadth and mean depth](../figures/ham_mapping_seven_runs.svg)
+![Seven-run heatmaps of genome coverage breadth, mean depth and normalised depth](../figures/ham_mapping_seven_runs.svg)
 
-**A:** percentage of each reference covered at least once. **B:** mean depth across all reference bases; colour scale logarithmic, numerical labels untransformed. Historical HiSeq 2000 samples are displayed separately from the more recently prepared samples sequenced on PromethION and NovaSeq X; each panel uses the same colour scale across preparation periods. Labels rounded; the linked TSV contains full precision.
+**A:** percentage of each reference covered at least once. **B:** raw mean depth across all reference bases. **C:** mean depth per gigabase of raw input sequence (×/Gb, decimal gigabase = 10⁹ bases). Both depth panels use logarithmic colour scales with untransformed numerical labels; each has its own scale. Historical HiSeq 2000 samples are displayed separately from the more recently prepared samples sequenced on PromethION and NovaSeq X; each panel uses the same colour scale across preparation periods. Labels rounded; the linked TSV contains full precision.
 
 Generate the figure locally from the published tables without downloading FASTQs (Python, NumPy and Matplotlib):
 
 ```bash
-python scripts/plot_ham_mapping.py
+python scripts/plot_ham_mapping.py \
+    --normalised-output docs/ham_mapping_seven_run_normalised_depth.tsv
 ```
 
-Outputs: `figures/ham_mapping_seven_runs.svg` and `figures/ham_mapping_seven_runs.png`. Historical subsets can be visualised by passing `--input` and `--output`.
+Outputs: `figures/ham_mapping_seven_runs.svg` and `figures/ham_mapping_seven_runs.png`. The optional `--normalised-output` writes the separate derived TSV; the original metric table is not modified. Historical subsets can be visualised by passing `--input` and `--output` (choose a different derived TSV path if exporting a subset).
+
+## Normalisation for sequencing effort
+
+The seven libraries contain 8.32–58.26 Gb of raw sequence. Divide the reported mean depth (×) by total bases in that run divided by 10⁹, using the independently counted raw FASTQ base total, not read counts or compressed file sizes:
+
+`mean_depth_per_input_gb = mean_depth × 1e9 / total_bases`
+
+This accounts for both sequencing effort and genome length (the latter already in the mean-depth denominator). Derived values are calculated from the archived mean depths, which are recorded to six decimal places. Coverage breadth remains unnormalised because it is nonlinear with sequencing effort. The metric differs from accepted aligned query bases as a percentage of all sequenced bases: the latter is a read-base fraction, not genome-length-normalised depth.
+
+For example, recent Noks1 Hpa-346 (*Xanthomonas*) mean depths range from 72.5× to 532.3×, yet the normalised values are 8.72×/Gb (SRR33638550), 9.14×/Gb (SRR34108134) and 10.15×/Gb (SRR33638551). Historical Noks1 is 0.877×/Gb (SRR3254744), roughly 10–12-fold lower. The similarity across recent libraries is informative after accounting for sequencing effort, but does not establish identical microbial abundance or independent biological replicates; library preparation, platform, alignment filters, competitive recruitment and sample history remain confounded. Normalised recruitment is descriptive and must not be interpreted as absolute bacterial cell counts.
 
 ## Observations and caveats
 
