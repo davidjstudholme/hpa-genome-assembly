@@ -1,5 +1,9 @@
 # Cala2 and Noks1 manuscript handover
 
+## Manuscript privacy — 18 December 2026
+
+The author requested that manuscript drafts not be publicly visible during peer review. The repository's manuscript working-text file has been removed from the current default branch; keep manuscript copies offline/in private storage. Public repository content is intended for reproducibility only. Git history may still expose the deleted file; removal from the branch does not erase prior commits. Do not restore the draft or publish future revised manuscripts here without author approval.
+
 ## Six of seven mapping runs completed — 18 December 2026
 
 David reports successful completion of SRR33638434 (138,095,546 reads; 3,529,708 accepted MAG reads) and SRR33638550 (55,465,192 reads; 8,319,778,800 bases; 5,428,545 accepted MAG reads). Script reports Completed 6 of 7 runs. Full QC and MAG metrics not yet provided; request combined tables. Remaining run SRR33638551: check ENA manifest and complete missing mate if needed, then map only that run. Do not delete FASTQs before all results and provenance are archived and QC checked.
