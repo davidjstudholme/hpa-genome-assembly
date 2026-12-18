@@ -1,5 +1,9 @@
 # Cala2 and Noks1 manuscript handover
 
+## Post-mapping disk-space cleanup — requested 18 December 2026
+
+David wants to reclaim disk space after mapping is complete. Do not remove inputs while any download/mapping job is active or before all seven runs pass QC and combined tables (7 QC rows, 42 MAG rows) are archived, with supporting per-run provenance and logs preserved. Record exact ENA accession, FASTQ size/MD5, SHA256, software versions, reference manifest/hash and command/filters; retain the small mapping outputs, archived figures/scripts, GenBank reference inputs and original local assembly/annotation data. Review `du -h --max-depth=1 ham_workdir` and list files explicitly. When David confirms results are archived and no process needs the FASTQs, remove only verified, publicly re-downloadable run FASTQs in `ham_workdir/reads` (approximately 134.7 GB decimal total); review any `.part` separately. Do not remove the whole ham_workdir or unarchived local raw data. Verify freed disk space. Future reruns may require re-downloading reads; archive results before cleanup.
+
 ## Server checkpoint — 18 December 2026
 
 NovaSeq mapping did not start because SRR33638551 was blocked (FTP curl exit 78 on mate 2). The ENA manifest confirms SRR33638434 and SRR33638550 ready; SRR33638551 mate 1 exists and mate 2 is missing. Filesystem has 191 GB available. Recommend mapping the two ready runs sequentially with explicit --run arguments, and retrying only SRR33638551 via HTTP in a separate screen. Complete and verify mate 2 before mapping the final run; do not launch concurrent mapping jobs sharing the workdir. Four earlier complete runs remain archived. Submitted manuscript unchanged.
