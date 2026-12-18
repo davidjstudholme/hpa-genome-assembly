@@ -1,5 +1,9 @@
 # Submission roadmap — Access Microbiology
 
+## Manuscript privacy — 18 December 2026
+
+The author requested that manuscript drafts not be publicly visible during peer review. The repository's manuscript working-text file has been removed from the current default branch; keep manuscript copies offline/in private storage. Public repository content is intended for reproducibility only. Git history may still expose the deleted file; removal from the branch does not erase prior commits. Do not restore the draft or publish future revised manuscripts here without author approval.
+
 ## GenBank confirmed removal of redundant Hpa-800 — 17 December 2026
 
 GenBank submission staff confirmed to David that WGS genome JBXRSE000000000 (Hpa-800; SUB15470974, PRJNA298674, SAMN50023514; associated assembly GCA_056989815.1 and chromosome CM168030.1) has been removed from GenBank and collaborator distribution at his request. GenBank stated it will no longer be in its BLAST databases, Entrez indexing or release distributions, but may remain retrievable by accession and in third-party databases. The response explicitly names the WGS accession; individual live Assembly, nucleotide and BioSample record statuses have not independently been verified. Hpa-799 (GCA_056989775.1; chromosome 2 CM168028.1) remains the intended retained two-chromosome genome. Exact sequence comparison previously established that CM168030.1 duplicated CM168028.1 (1,392,249 bp); the six non-redundant MAG analyses already excluded Hpa-800, so no recalculation is required. Keep historical comparison outputs and provenance; do not count the suppressed genome as a separate resource. Notify GenBank when any paper citing the sequence/accession is published, as requested. The submitted manuscript is unchanged; update wording at revision to reflect confirmed removal rather than a pending request, if necessary. This supersedes dated pending-status notes below. Source: author-reported GenBank correspondence; private correspondence not deposited here.
@@ -59,7 +63,7 @@ David emailed the same private Word manuscript, `Hpa_Access_Microbiology_coautho
 Scientific analyses are substantially complete. Outstanding issues are author feedback, provenance/metadata, funding, citation insertion, annotation availability and NCBI confirmation. Do not restart completed ANI, CheckM2, MUMmer or assembly analyses absent a specific reason.
 
 
-Updated 14 December 2026. See [working text](manuscript_working_text.md) and [research handover](../RESEARCH_HANDOVER.md). The core paper is a Technical Resource describing improved oomycete assemblies and associated bacterial genomes. Keep private drafts and unpublished student reports outside this public repository.
+Updated 14 December 2026. See [research handover](../RESEARCH_HANDOVER.md). The core paper is a Technical Resource describing improved oomycete assemblies and associated bacterial genomes. Keep private drafts and unpublished student reports outside this public repository.
 
 ## Author team
 
