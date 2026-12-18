@@ -1,5 +1,9 @@
 # Cala2 and Noks1 manuscript handover
 
+## Seven-run mapping results received — 18 December 2026
+
+Author-reported completed panel: 7 SRA runs, 42 unique MAG/run pairs, 740,486,791 reads and 171,607,346,721 bases in total; 26,579,963 accepted MAG reads. Per-MAG primary/accepted counts reconcile with run QC and the reported reference SHA256 is identical across all rows. The pasted terminal export has some merged columns; do not reconstruct exact values from it. Copy the original server-generated `ham_workdir/mapping/run_qc.tsv` and `ham_workdir/mapping/mag_metrics.tsv` into `docs/ham_mapping_seven_run_qc.tsv` and `docs/ham_mapping_seven_run_mag_metrics.tsv`, respectively; check 7 QC rows, 42 metric rows, all columns, counts and reference hash before committing. Retain `ham_workdir/mapping` (including competitive reference, exact logs, per-run metrics and provenance) and `ham_workdir/ena_metadata`, preferably with an independently backed-up checksummed tar archive. Only then remove the 12 explicitly identified verified ENA FASTQ copies in `ham_workdir/reads` after checking no job is running. Server inventory reported about 126 GiB in reads and 169 MiB in mapping. Regenerate the optional private revision figure using the complete original TSV; do not publish manuscript or revision text in the repository. Submitted manuscript remains unchanged. Cleanup and final source-table archiving are pending.
+
 ## All seven mapping runs completed — 18 December 2026
 
 David reports completion of final NovaSeq X run SRR33638551 (138,994,622 primary reads, 20,849,193,300 bases; 14,522,104 accepted MAG reads; script reports Completed 7 of 7 runs). Full combined QC/metrics not yet supplied; request the seven-run and 42-row tables, provenance/metadata file inventory and disk usage. Validate and archive these before any FASTQ cleanup. Manuscript draft remains private; generate optional revision figure separately from submitted version.
