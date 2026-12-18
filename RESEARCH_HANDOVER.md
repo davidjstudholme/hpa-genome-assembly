@@ -1,5 +1,9 @@
 # Cala2 and Noks1 manuscript handover
 
+## All seven mapping runs completed — 18 December 2026
+
+David reports completion of final NovaSeq X run SRR33638551 (138,994,622 primary reads, 20,849,193,300 bases; 14,522,104 accepted MAG reads; script reports Completed 7 of 7 runs). Full combined QC/metrics not yet supplied; request the seven-run and 42-row tables, provenance/metadata file inventory and disk usage. Validate and archive these before any FASTQ cleanup. Manuscript draft remains private; generate optional revision figure separately from submitted version.
+
 ## Manuscript privacy — 18 December 2026
 
 The author requested that manuscript drafts not be publicly visible during peer review. The repository's manuscript working-text file has been removed from the current default branch; keep manuscript copies offline/in private storage. Public repository content is intended for reproducibility only. Git history may still expose the deleted file; removal from the branch does not erase prior commits. Do not restore the draft or publish future revised manuscripts here without author approval.
