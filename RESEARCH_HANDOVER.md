@@ -1,5 +1,9 @@
 # Cala2 and Noks1 manuscript handover
 
+## Private revision material prepared — 18 December 2026
+
+A seven-run two-panel mapping figure (breadth at ≥1× and mean depth), in PNG and editable SVG, and a separate draft Methods/Results/figure legend note were generated from the exact archived seven-run metrics. These were saved privately in David's ChatGPT saved files, not committed to this repository. Filenames: Hpa_MAG_mapping_seven_runs.png, Hpa_MAG_mapping_seven_runs.svg, Hpa_MAG_mapping_revision_note.md. Check actual runtime versions against retained provenance before manuscript revision and add citations via Zotero. The submitted manuscript has not changed. Next: await reviewer comments; no further routine server work required.
+
 ## FASTQ cleanup completed — 18 December 2026
 
 David confirmed no matching mapping/download processes were running, then interactively removed exactly the 12 downloaded ENA FASTQs for all seven runs. Post-cleanup server output: /data 885G total, 529G used, 312G available (63% use); `ham_workdir/reads` 4.0K, `ham_workdir/mapping` 169M, `ham_workdir/ena_metadata` 40K, whole `ham_workdir` 910M. The comparative genome inputs and CheckM2, MUMmer and 16S outputs remain present. Original seven-run result tables were previously validated on GitHub; local provenance archive checksum was verified by David before cleanup (independent backup not explicitly confirmed). Future remapping requires re-downloading the public FASTQs and verifying against recorded checksums; manifest paths now refer to deleted copies. No need for further routine server computation. Next optional work: privately prepare the seven-run figure, supplementary mapping methods/results, and await peer review. Do not alter or publicly repost the submitted manuscript.
