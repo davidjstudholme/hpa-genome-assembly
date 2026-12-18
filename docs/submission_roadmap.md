@@ -1,5 +1,9 @@
 # Submission roadmap — Access Microbiology
 
+## Seven-run mapping analysis publicly documented — 18 December 2026
+
+David approved public availability of the additional analysis independently of peer review. See [standalone analysis report](ham_mapping_results.md), [figure](../figures/ham_mapping_seven_runs.svg), full TSVs and `scripts/plot_ham_mapping.py` (defaults to the complete seven-run input). Earlier private-figure instructions are superseded for this standalone analysis only; do not restore or publish manuscript drafts or private revision wording. No further routine server analyses are required. Await reviewer feedback.
+
 ## FASTQ cleanup completed — 18 December 2026
 
 David confirmed no matching mapping/download processes were running, then interactively removed exactly the 12 downloaded ENA FASTQs for all seven runs. Post-cleanup server output: /data 885G total, 529G used, 312G available (63% use); `ham_workdir/reads` 4.0K, `ham_workdir/mapping` 169M, `ham_workdir/ena_metadata` 40K, whole `ham_workdir` 910M. The comparative genome inputs and CheckM2, MUMmer and 16S outputs remain present. Original seven-run result tables were previously validated on GitHub; local provenance archive checksum was verified by David before cleanup (independent backup not explicitly confirmed). Future remapping requires re-downloading the public FASTQs and verifying against recorded checksums; manifest paths now refer to deleted copies. No need for further routine server computation. Next optional work: privately prepare the seven-run figure, supplementary mapping methods/results, and await peer review. Do not alter or publicly repost the submitted manuscript.
