@@ -1,5 +1,9 @@
 # Cala2 and Noks1 manuscript handover
 
+## Six of seven mapping runs completed — 18 December 2026
+
+David reports successful completion of SRR33638434 (138,095,546 reads; 3,529,708 accepted MAG reads) and SRR33638550 (55,465,192 reads; 8,319,778,800 bases; 5,428,545 accepted MAG reads). Script reports Completed 6 of 7 runs. Full QC and MAG metrics not yet provided; request combined tables. Remaining run SRR33638551: check ENA manifest and complete missing mate if needed, then map only that run. Do not delete FASTQs before all results and provenance are archived and QC checked.
+
 ## Post-mapping disk-space cleanup — requested 18 December 2026
 
 David wants to reclaim disk space after mapping is complete. Do not remove inputs while any download/mapping job is active or before all seven runs pass QC and combined tables (7 QC rows, 42 MAG rows) are archived, with supporting per-run provenance and logs preserved. Record exact ENA accession, FASTQ size/MD5, SHA256, software versions, reference manifest/hash and command/filters; retain the small mapping outputs, archived figures/scripts, GenBank reference inputs and original local assembly/annotation data. Review `du -h --max-depth=1 ham_workdir` and list files explicitly. When David confirms results are archived and no process needs the FASTQs, remove only verified, publicly re-downloadable run FASTQs in `ham_workdir/reads` (approximately 134.7 GB decimal total); review any `.part` separately. Do not remove the whole ham_workdir or unarchived local raw data. Verify freed disk space. Future reruns may require re-downloading reads; archive results before cleanup.
