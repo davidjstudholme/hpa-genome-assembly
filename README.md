@@ -22,9 +22,9 @@ The main change relative to the earlier drafts is contiguity. With a consistent 
 
 ## Bacterial MAG read recruitment
 
-All seven public sequencing runs were mapped competitively against six bacterial MAGs and both oomycete reference assemblies. The [completed analysis](docs/ham_mapping_results.md) includes the full results, mapping protocol, two-panel coverage/depth heatmap and reproducibility instructions.
+All seven public sequencing runs were mapped competitively against six bacterial MAGs and both oomycete reference assemblies. The [completed analysis](docs/ham_mapping_results.md) includes the full results, mapping protocol, three-panel coverage/raw-depth/normalised-depth heatmap and reproducibility instructions.
 
-[Mapping figure](figures/ham_mapping_seven_runs.svg) · [Per-MAG results](docs/ham_mapping_seven_run_mag_metrics.tsv) · [Run-level QC](docs/ham_mapping_seven_run_qc.tsv)
+[Mapping figure](figures/ham_mapping_seven_runs.svg) · [Per-MAG results](docs/ham_mapping_seven_run_mag_metrics.tsv) · [Run-level QC](docs/ham_mapping_seven_run_qc.tsv) · [Normalised depth](docs/ham_mapping_seven_run_normalised_depth.tsv)
 
 ## Historical heterozygosity study
 
