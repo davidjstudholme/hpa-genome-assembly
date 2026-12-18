@@ -1,5 +1,9 @@
 # Submission roadmap — Access Microbiology
 
+## Historical versus recent sample preparation — 18 December 2026
+
+David clarified that the HiSeq 2000 samples (SRR3254743 Cala2 and SRR3254744 Noks1) were prepared many years before the samples used for PromethION/NovaSeq X. The public mapping figure and plotting script now separate these preparation periods; the report explains the independent evidence of recurring bacterial DNA recruitment, especially Noks1 Hpa-346, Hpa-508 and Hpa-609. Do not equate recruitment with exact strain persistence, uninterrupted association, viability or quantitative abundance change; recent runs are not necessarily independent biological preparations. Use the revised public figure for any future manuscript revision, superseding the earlier privately saved layout. The submitted manuscript and all quantitative mapping results are unchanged.
+
 ## Seven-run mapping analysis publicly documented — 18 December 2026
 
 David approved public availability of the additional analysis independently of peer review. See [standalone analysis report](ham_mapping_results.md), [figure](../figures/ham_mapping_seven_runs.svg), full TSVs and `scripts/plot_ham_mapping.py` (defaults to the complete seven-run input). Earlier private-figure instructions are superseded for this standalone analysis only; do not restore or publish manuscript drafts or private revision wording. No further routine server analyses are required. Await reviewer feedback.
