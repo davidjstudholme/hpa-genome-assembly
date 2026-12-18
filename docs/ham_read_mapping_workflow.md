@@ -1,5 +1,9 @@
 # MAG read recruitment: reproducible reassessment
 
+## Seven-run panel complete — 18 December 2026
+
+The [completed analysis and figure](ham_mapping_results.md) supersede the intermediate four-run checkpoint below. All 42 MAG/run rows and seven QC rows are validated and archived. Use `python scripts/plot_ham_mapping.py` to regenerate the complete figure from the archived tables without downloading reads. Raw FASTQ copies have been removed after provenance archiving; re-download only if remapping is needed. The historical notes below describe earlier checkpoints, not current tasks.
+
 ## Four-run mapping panel complete — 17 December 2026
 
 All four historical HiSeq 2000/PromethION runs completed, with 24 MAG/run rows. User-provided results archived in `docs/ham_mapping_four_run_mag_metrics.tsv` and `docs/ham_mapping_four_run_qc.tsv`. All six MAG rows per run and all raw/accepted counts reconciled with QC; all reference checksums identical. Accepted aligned query bases as a proportion of total sequenced bases: Cala2 HiSeq 0.03340%, Cala2 ONT 2.93265%, Noks1 HiSeq 0.92969%, Noks1 ONT 10.85140%. Six MAGs have >92% breadth in each ONT run. Historical Noks1 HiSeq has high breadth for Hpa-346 (99.78%, 16.78x) and Hpa-508 (97.19%, 15.64x), Hpa-609 (95.58%, 3.97x), Hpa-799 (79.04%, 1.73x), Hpa-523 (68.18%, 1.58x), whereas Hpa-387 is low (3.13%, 0.05x). Historical Cala2 breadth much lower; do not infer changes in absolute abundance or identical strain persistence across the different sequencing platforms, yields, filters and sample preparations. Closely related Methylophilus MAGs can competitively recruit reads. Use the normalized aligned-base proportion rather than directly comparing read-count fractions between different read lengths/platforms. The preliminary plotting script `scripts/plot_ham_mapping.py` generates a two-panel breadth and depth figure from the four-run file (or a complete seven-run file provided via --input).
