@@ -20,6 +20,12 @@ The main change relative to the earlier drafts is contiguity. With a consistent 
 
 [Manuscript handover](RESEARCH_HANDOVER.md) · [Paired assembly comparisons](docs/paired_comparisons.tsv)
 
+## Bacterial MAG read recruitment
+
+All seven public sequencing runs were mapped competitively against six bacterial MAGs and both oomycete reference assemblies. The [completed analysis](docs/ham_mapping_results.md) includes the full results, mapping protocol, two-panel coverage/depth heatmap and reproducibility instructions.
+
+[Mapping figure](figures/ham_mapping_seven_runs.svg) · [Per-MAG results](docs/ham_mapping_seven_run_mag_metrics.tsv) · [Run-level QC](docs/ham_mapping_seven_run_qc.tsv)
+
 ## Historical heterozygosity study
 
 The [illustrated archive and new sensitivity analysis](heterozygosity/) compare Cala2, Noks and Emoy2 on a historical reference. The [research plan](RESEARCH_HANDOVER.md#heterozygosity) separates this evidence from the current assemblies.
@@ -45,7 +51,7 @@ The command record includes machine-specific paths, file removal and manual asse
 
 [Submission roadmap and deposit verification](docs/submission_roadmap.md)
 
-Target: *Access Microbiology*, Technical Resource. The public working text is an evidence-based module for the private author-held manuscript; unresolved claims remain marked.
+Target: *Access Microbiology*, Technical Resource. The manuscript remains author-held; public analyses and reproducibility resources are documented independently.
 
 ---
 
